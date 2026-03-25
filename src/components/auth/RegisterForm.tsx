@@ -11,7 +11,10 @@ import { Spinner } from '@/components/ui/Spinner'
 const schema = z.object({
   exploitation_nom: z.string().min(2, 'Nom requis (min. 2 caractères)'),
   exploitation_localisation: z.string().min(2, 'Localisation requise'),
-  superficie_totale: z.coerce.number().positive('Superficie doit être positive'),
+  superficie_totale: z.preprocess(
+    (v) => parseFloat(String(v)),
+    z.number().positive('Superficie doit être positive')
+  ),
   nom: z.string().min(2, 'Nom requis'),
   prenom: z.string().min(2, 'Prénom requis'),
   email: z.string().email('Email invalide'),
@@ -28,7 +31,7 @@ export function RegisterForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: zodResolver(schema) })
+  } = useForm<FormData>({ resolver: zodResolver(schema) as never })
 
   async function onSubmit(data: FormData) {
     try {
