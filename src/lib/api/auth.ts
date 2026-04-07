@@ -1,5 +1,6 @@
 import axios from 'axios'
 import {
+  User,
   LoginPayload,
   LoginResponse,
   RegisterPayload,
@@ -22,6 +23,13 @@ export async function register(payload: RegisterPayload): Promise<RegisterRespon
 
 export async function login(payload: LoginPayload): Promise<LoginResponse> {
   const { data } = await authAxios.post<LoginResponse>('/auth/login', payload)
+  return data
+}
+
+export async function getMe(accessToken: string): Promise<User> {
+  const { data } = await authAxios.get<User>('/auth/me', {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
   return data
 }
 
