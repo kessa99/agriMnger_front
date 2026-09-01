@@ -3,7 +3,15 @@
 import { useState } from 'react'
 import { useAdminAbonnements, useUpdateAdminAbonnement } from '@/hooks/useAdmin'
 import { Badge } from '@/components/ui/Badge'
-import { Spinner } from '@/components/ui/Spinner'
+import { Button } from '@/components/ui/Button'
+import { PlanBadge } from '@/components/admin/PlanBadge'
+import { LoadingBlock } from '@/components/ui/Spinner'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { PageBody } from '@/components/ui/PageBody'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Select } from '@/components/ui/Field'
+import { Toolbar } from '@/components/ui/Toolbar'
+import { Table, TableCard, Td, Th, Thead, Tr } from '@/components/ui/Table'
 import { useUiStore } from '@/store/uiStore'
 import { formatDate, getErrorMessage } from '@/lib/utils'
 import { AbonnementStatut, PlanCode } from '@/types/api'
@@ -15,11 +23,7 @@ const STATUT_LABELS: Record<AbonnementStatut, string> = {
   ANNULE: 'Annulé',
 }
 
-const PLAN_COLORS: Record<string, string> = {
-  FREE: 'bg-gray-100 text-gray-700',
-  PRO: 'bg-blue-100 text-blue-700',
-  ENTERPRISE: 'bg-purple-100 text-purple-700',
-}
+const PLANS: PlanCode[] = ['FREE', 'PRO', 'ENTERPRISE']
 
 export default function AdminAbonnementsPage() {
   const [filterStatut, setFilterStatut] = useState<AbonnementStatut | ''>('')
@@ -46,85 +50,103 @@ export default function AdminAbonnementsPage() {
   }
 
   return (
-    <div className="p-6 space-y-4">
-      <h1 className="text-2xl font-bold text-gray-900">Abonnements</h1>
+    <>
+      <PageHeader
+        title="Abonnements"
+        subtitle={
+          abonnements?.length
+            ? `${abonnements.length} abonnement${abonnements.length > 1 ? 's' : ''}`
+            : undefined
+        }
+      />
 
-      <div className="flex gap-3">
-        <select
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          value={filterStatut}
-          onChange={(e) => setFilterStatut(e.target.value as AbonnementStatut | '')}
-        >
-          <option value="">Tous les statuts</option>
-          {(Object.keys(STATUT_LABELS) as AbonnementStatut[]).map((s) => (
-            <option key={s} value={s}>{STATUT_LABELS[s]}</option>
-          ))}
-        </select>
-        <select
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          value={filterPlan}
-          onChange={(e) => setFilterPlan(e.target.value as PlanCode | '')}
-        >
-          <option value="">Tous les plans</option>
-          {(['FREE', 'PRO', 'ENTERPRISE'] as PlanCode[]).map((p) => (
-            <option key={p} value={p}>{p}</option>
-          ))}
-        </select>
-      </div>
+      <PageBody>
+        <Toolbar
+          right={
+            <>
+              <Select
+                aria-label="Filtrer par statut"
+                className="w-auto py-2 text-[13px]"
+                value={filterStatut}
+                onChange={(e) => setFilterStatut(e.target.value as AbonnementStatut | '')}
+              >
+                <option value="">Tous les statuts</option>
+                {(Object.keys(STATUT_LABELS) as AbonnementStatut[]).map((s) => (
+                  <option key={s} value={s}>
+                    {STATUT_LABELS[s]}
+                  </option>
+                ))}
+              </Select>
+              <Select
+                aria-label="Filtrer par plan"
+                className="w-auto py-2 text-[13px]"
+                value={filterPlan}
+                onChange={(e) => setFilterPlan(e.target.value as PlanCode | '')}
+              >
+                <option value="">Tous les plans</option>
+                {PLANS.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </Select>
+            </>
+          }
+        />
 
-      {isLoading ? (
-        <div className="flex h-40 items-center justify-center"><Spinner /></div>
-      ) : (
-        <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
-          <table className="w-full text-sm">
-            <thead className="border-b border-gray-100 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
-              <tr>
-                <th className="px-4 py-3 text-left">Exploitation</th>
-                <th className="px-4 py-3 text-left">Plan</th>
-                <th className="px-4 py-3 text-left">Statut</th>
-                <th className="px-4 py-3 text-left">Début</th>
-                <th className="px-4 py-3 text-left">Fin</th>
-                <th className="px-4 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-50">
-              {abonnements?.map((a) => (
-                <tr key={a.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 font-medium text-gray-900">
-                    {a.exploitation.nom}
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${PLAN_COLORS[a.plan.code] ?? 'bg-gray-100 text-gray-700'}`}>
-                      {a.plan.code}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge abonnementStatut={a.statut}>{STATUT_LABELS[a.statut]}</Badge>
-                  </td>
-                  <td className="px-4 py-3 text-gray-400">{formatDate(a.date_debut)}</td>
-                  <td className="px-4 py-3 text-gray-400">
-                    {a.date_fin ? formatDate(a.date_fin) : '—'}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    {(a.statut === 'ACTIF' || a.statut === 'SUSPENDU') && (
-                      <button
-                        onClick={() => handleSuspendre(a.id, a.statut)}
-                        className={`text-xs ${
-                          a.statut === 'SUSPENDU'
-                            ? 'text-green-500 hover:text-green-700'
-                            : 'text-orange-500 hover:text-orange-700'
-                        }`}
-                      >
-                        {a.statut === 'SUSPENDU' ? 'Réactiver' : 'Suspendre'}
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
+        {isLoading ? (
+          <LoadingBlock height="h-48" />
+        ) : !abonnements?.length ? (
+          <EmptyState
+            icon="card"
+            title="Aucun abonnement"
+            description="Aucun abonnement ne correspond à ces filtres."
+          />
+        ) : (
+          <TableCard>
+            <Table>
+              <Thead>
+                <Th>Exploitation</Th>
+                <Th>Plan</Th>
+                <Th>Statut</Th>
+                <Th>Début</Th>
+                <Th>Fin</Th>
+                <Th align="right">Actions</Th>
+              </Thead>
+              <tbody>
+                {abonnements.map((a) => (
+                  <Tr key={a.id}>
+                    <Td className="font-semibold text-ink">{a.exploitation.nom}</Td>
+                    <Td>
+                      <PlanBadge code={a.plan.code} />
+                    </Td>
+                    <Td>
+                      <Badge abonnementStatut={a.statut} dot>
+                        {STATUT_LABELS[a.statut]}
+                      </Badge>
+                    </Td>
+                    <Td className="tabular text-ink-faint">{formatDate(a.date_debut)}</Td>
+                    <Td className="tabular text-ink-faint">
+                      {a.date_fin ? formatDate(a.date_fin) : '—'}
+                    </Td>
+                    <Td align="right">
+                      {(a.statut === 'ACTIF' || a.statut === 'SUSPENDU') && (
+                        <Button
+                          size="sm"
+                          variant={a.statut === 'SUSPENDU' ? 'secondary' : 'ghost'}
+                          onClick={() => handleSuspendre(a.id, a.statut)}
+                        >
+                          {a.statut === 'SUSPENDU' ? 'Réactiver' : 'Suspendre'}
+                        </Button>
+                      )}
+                    </Td>
+                  </Tr>
+                ))}
+              </tbody>
+            </Table>
+          </TableCard>
+        )}
+      </PageBody>
+    </>
   )
 }

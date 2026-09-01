@@ -3,10 +3,12 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import Link from 'next/link'
 import { useAuth } from '@/hooks/useAuth'
 import { useUiStore } from '@/store/uiStore'
 import { getErrorMessage } from '@/lib/utils'
-import { Spinner } from '@/components/ui/Spinner'
+import { Button } from '@/components/ui/Button'
+import { Field, Input } from '@/components/ui/Field'
 
 const schema = z.object({
   exploitation_nom: z.string().min(2, 'Nom requis (min. 2 caractères)'),
@@ -22,6 +24,14 @@ const schema = z.object({
 })
 
 type FormData = z.infer<typeof schema>
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+      {children}
+    </p>
+  )
+}
 
 export function RegisterForm() {
   const { register: registerUser } = useAuth()
@@ -41,58 +51,53 @@ export function RegisterForm() {
     }
   }
 
-  const field = (
-    name: keyof FormData,
-    label: string,
-    type = 'text',
-    placeholder?: string
-  ) => (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-      <input
-        type={type}
-        {...register(name)}
-        placeholder={placeholder}
-        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
-      />
-      {errors[name] && (
-        <p className="mt-1 text-xs text-red-500">{errors[name]?.message}</p>
-      )}
-    </div>
-  )
-
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-        Exploitation
-      </p>
-      {field('exploitation_nom', "Nom de l'exploitation", 'text', 'Ferme Koffi')}
-      {field(
-        'exploitation_localisation',
-        'Localisation',
-        'text',
-        'Abidjan, Côte d\'Ivoire'
-      )}
-      {field('superficie_totale', 'Superficie totale (ha)', 'number', '25.5')}
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <SectionLabel>Exploitation</SectionLabel>
 
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 pt-2">
-        Gestionnaire
-      </p>
-      <div className="grid grid-cols-2 gap-3">
-        {field('prenom', 'Prénom', 'text', 'Jean')}
-        {field('nom', 'Nom', 'text', 'Koffi')}
+      <Field label="Nom de l'exploitation" error={errors.exploitation_nom?.message}>
+        <Input placeholder="Ferme de Ngoundiane" {...register('exploitation_nom')} />
+      </Field>
+
+      <Field label="Localisation" error={errors.exploitation_localisation?.message}>
+        <Input placeholder="Thiès, Sénégal" {...register('exploitation_localisation')} />
+      </Field>
+
+      <Field label="Superficie totale (ha)" error={errors.superficie_totale?.message}>
+        <Input type="number" step="0.01" placeholder="18.4" {...register('superficie_totale')} />
+      </Field>
+
+      <div className="mt-1">
+        <SectionLabel>Gestionnaire</SectionLabel>
       </div>
-      {field('email', 'Email', 'email', 'jean@ferme.com')}
-      {field('password', 'Mot de passe', 'password')}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50"
-      >
-        {isSubmitting && <Spinner size="sm" />}
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Prénom" error={errors.prenom?.message}>
+          <Input placeholder="Aimé" {...register('prenom')} />
+        </Field>
+        <Field label="Nom" error={errors.nom?.message}>
+          <Input placeholder="Diallo" {...register('nom')} />
+        </Field>
+      </div>
+
+      <Field label="Email" error={errors.email?.message}>
+        <Input type="email" placeholder="aime@ferme.com" autoComplete="email" {...register('email')} />
+      </Field>
+
+      <Field label="Mot de passe" error={errors.password?.message} hint="8 caractères minimum">
+        <Input type="password" autoComplete="new-password" {...register('password')} />
+      </Field>
+
+      <Button type="submit" loading={isSubmitting} className="mt-1 py-3 text-sm">
         Créer mon exploitation
-      </button>
+      </Button>
+
+      <p className="text-center text-[13px] text-ink-muted">
+        Déjà un compte ?{' '}
+        <Link href="/login" className="font-semibold text-forest hover:text-forest-deep">
+          Se connecter
+        </Link>
+      </p>
     </form>
   )
 }

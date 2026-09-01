@@ -1,12 +1,20 @@
 'use client'
 
 import { useState } from 'react'
-import { useAdminPlans } from '@/hooks/useAdmin'
-import { Spinner } from '@/components/ui/Spinner'
-import * as api from '@/lib/api/admin'
 import { useQueryClient } from '@tanstack/react-query'
+import { useAdminPlans } from '@/hooks/useAdmin'
+import * as api from '@/lib/api/admin'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { Icon } from '@/components/ui/Icon'
+import { LoadingBlock } from '@/components/ui/Spinner'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { PageBody } from '@/components/ui/PageBody'
+import { Modal, ModalActions } from '@/components/ui/Modal'
+import { Field, Input } from '@/components/ui/Field'
+import { PlanBadge } from '@/components/admin/PlanBadge'
 import { useUiStore } from '@/store/uiStore'
-import { formatCurrency, getErrorMessage } from '@/lib/utils'
+import { cn, formatNumber, getErrorMessage } from '@/lib/utils'
 import { AdminPlan } from '@/types/admin'
 
 const FEATURE_LABELS: Record<string, string> = {
@@ -17,13 +25,14 @@ const FEATURE_LABELS: Record<string, string> = {
   api_access: 'Accès API',
 }
 
-function EditPlanModal({
-  plan,
-  onClose,
-}: {
-  plan: AdminPlan
-  onClose: () => void
-}) {
+const LIMITES: [keyof AdminPlan & string, string][] = [
+  ['max_users', 'Utilisateurs'],
+  ['max_cultures', 'Cultures'],
+  ['max_surfaces', 'Surfaces'],
+  ['max_transactions', 'Transactions'],
+]
+
+function EditPlanModal({ plan, onClose }: { plan: AdminPlan; onClose: () => void }) {
   const qc = useQueryClient()
   const { addToast } = useUiStore()
   const [isPending, setIsPending] = useState(false)
@@ -52,67 +61,81 @@ function EditPlanModal({
     }
   }
 
-  const inp =
-    'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500'
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-        <h2 className="mb-4 text-lg font-semibold">Modifier {plan.code}</h2>
-        <form onSubmit={submit} className="space-y-3">
-          <input className={inp} placeholder="Nom du plan" value={form.nom}
-            onChange={(e) => setForm({ ...form, nom: e.target.value })} required />
-          <input type="number" className={inp} placeholder="Prix mensuel (FCFA)"
-            value={form.prix_mensuel} min={0}
-            onChange={(e) => setForm({ ...form, prix_mensuel: parseInt(e.target.value) || 0 })} />
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              ['max_users', 'Max utilisateurs'],
-              ['max_cultures', 'Max cultures'],
-              ['max_surfaces', 'Max surfaces'],
-              ['max_transactions', 'Max transactions'],
-            ].map(([key, label]) => (
-              <div key={key}>
-                <label className="text-xs text-gray-500">{label} (-1 = illimité)</label>
-                <input type="number" className={inp} min={-1}
+    <Modal title={`Modifier le plan ${plan.code}`} onClose={onClose}>
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        <Field label="Nom du plan">
+          <Input
+            value={form.nom}
+            onChange={(e) => setForm({ ...form, nom: e.target.value })}
+            required
+          />
+        </Field>
+
+        <Field label="Prix mensuel">
+          <Input
+            type="number"
+            min={0}
+            value={form.prix_mensuel}
+            onChange={(e) => setForm({ ...form, prix_mensuel: parseInt(e.target.value) || 0 })}
+          />
+        </Field>
+
+        <div>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+            Limites · −1 pour illimité
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            {LIMITES.map(([key, label]) => (
+              <Field key={key} label={label}>
+                <Input
+                  type="number"
+                  min={-1}
                   value={form[key as keyof typeof form] as number}
-                  onChange={(e) => setForm({ ...form, [key]: parseInt(e.target.value) || -1 })} />
-              </div>
+                  onChange={(e) => setForm({ ...form, [key]: parseInt(e.target.value) || -1 })}
+                />
+              </Field>
             ))}
           </div>
-          <div>
-            <p className="text-xs text-gray-500 mb-2">Fonctionnalités</p>
-            <div className="space-y-2">
-              {Object.entries(FEATURE_LABELS).map(([key, label]) => (
-                <label key={key} className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox"
-                    checked={form.features[key as keyof typeof form.features]}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        features: { ...form.features, [key]: e.target.checked },
-                      })
-                    }
-                  />
-                  <span className="text-sm text-gray-700">{label}</span>
-                </label>
-              ))}
-            </div>
+        </div>
+
+        <div>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+            Fonctionnalités
+          </p>
+          <div className="flex flex-col gap-1">
+            {Object.entries(FEATURE_LABELS).map(([key, label]) => (
+              <label
+                key={key}
+                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-muted"
+              >
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-forest"
+                  checked={form.features[key as keyof typeof form.features]}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      features: { ...form.features, [key]: e.target.checked },
+                    })
+                  }
+                />
+                <span className="text-[13px] text-ink-soft">{label}</span>
+              </label>
+            ))}
           </div>
-          <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose}
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-              Annuler
-            </button>
-            <button type="submit" disabled={isPending}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50">
-              {isPending && <Spinner size="sm" />}
-              Enregistrer
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        </div>
+
+        <ModalActions>
+          <Button type="button" variant="secondary" onClick={onClose}>
+            Annuler
+          </Button>
+          <Button type="submit" loading={isPending}>
+            Enregistrer
+          </Button>
+        </ModalActions>
+      </form>
+    </Modal>
   )
 }
 
@@ -120,71 +143,82 @@ export default function AdminPlansPage() {
   const { data: plans, isLoading } = useAdminPlans()
   const [editing, setEditing] = useState<AdminPlan | null>(null)
 
-  if (isLoading) {
-    return <div className="flex h-64 items-center justify-center"><Spinner size="lg" /></div>
-  }
+  if (isLoading) return <LoadingBlock height="h-screen" />
 
   return (
-    <div className="p-6 space-y-4">
-      <h1 className="text-2xl font-bold text-gray-900">Plans</h1>
+    <>
+      <PageHeader title="Plans" subtitle="Tarifs, limites et fonctionnalités par plan" />
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        {plans?.map((plan) => (
-          <div key={plan.id} className="rounded-xl bg-white border border-gray-100 shadow-sm p-5">
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <p className="font-bold text-gray-900 text-lg">{plan.nom}</p>
-                <p className="text-xs text-gray-400">{plan.code}</p>
+      <PageBody>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {plans?.map((plan) => (
+            <Card key={plan.id} className="flex flex-col px-5 py-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-base font-bold text-ink">{plan.nom}</p>
+                  <div className="mt-1.5">
+                    <PlanBadge code={plan.code} />
+                  </div>
+                </div>
+                <Button size="sm" variant="secondary" onClick={() => setEditing(plan)}>
+                  Modifier
+                </Button>
               </div>
-              <button
-                onClick={() => setEditing(plan)}
-                className="text-xs text-green-600 hover:underline"
-              >
-                Modifier
-              </button>
-            </div>
 
-            <p className="text-2xl font-bold text-green-700 mb-4">
-              {plan.prix_mensuel === 0 ? 'Gratuit' : formatCurrency(plan.prix_mensuel) + '/mois'}
-            </p>
+              <p className="tabular mt-4 text-[26px] font-bold leading-none text-ink">
+                {plan.prix_mensuel === 0 ? (
+                  'Gratuit'
+                ) : (
+                  <>
+                    {formatNumber(plan.prix_mensuel)}
+                    <span className="ml-1.5 text-[13px] font-medium text-ink-muted">
+                      FCFA / mois
+                    </span>
+                  </>
+                )}
+              </p>
 
-            <div className="space-y-1 text-sm mb-4">
-              {[
-                ['Utilisateurs', plan.max_users],
-                ['Cultures', plan.max_cultures],
-                ['Surfaces', plan.max_surfaces],
-                ['Transactions', plan.max_transactions],
-              ].map(([label, val]) => (
-                <div key={label} className="flex justify-between text-gray-600">
-                  <span>{label}</span>
-                  <span className="font-medium">{val === -1 ? '∞' : val}</span>
-                </div>
-              ))}
-            </div>
+              <div className="mt-5 flex flex-col gap-1.5">
+                {LIMITES.map(([key, label]) => {
+                  const val = plan[key] as number
+                  return (
+                    <div key={key} className="flex justify-between text-[13px]">
+                      <span className="text-ink-muted">{label}</span>
+                      <span className="tabular font-semibold text-ink">
+                        {val === -1 ? '∞' : formatNumber(val)}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
 
-            <div className="border-t border-gray-100 pt-3 space-y-1">
-              {Object.entries(FEATURE_LABELS).map(([key, label]) => (
-                <div key={key} className="flex items-center gap-2 text-xs">
-                  <span className={plan.features[key as keyof typeof plan.features] ? 'text-green-500' : 'text-gray-300'}>
-                    {plan.features[key as keyof typeof plan.features] ? '✓' : '✗'}
-                  </span>
-                  <span className={plan.features[key as keyof typeof plan.features] ? 'text-gray-700' : 'text-gray-400'}>
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
+              <div className="mt-4 flex flex-col gap-1.5 border-t border-line-soft pt-4">
+                {Object.entries(FEATURE_LABELS).map(([key, label]) => {
+                  const inclus = plan.features[key as keyof typeof plan.features]
+                  return (
+                    <div key={key} className="flex items-center gap-2 text-xs">
+                      <span className={inclus ? 'text-forest' : 'text-line-strong'}>
+                        <Icon name={inclus ? 'check' : 'close'} size={13} strokeWidth={2.4} />
+                      </span>
+                      <span className={cn(inclus ? 'text-ink-soft' : 'text-ink-faint')}>
+                        {label}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
 
-            <p className="mt-3 text-xs text-gray-400">
-              {plan.nb_abonnements_actifs} abonnement(s) actif(s)
-            </p>
-          </div>
-        ))}
-      </div>
+              <p className="tabular mt-4 text-[11px] text-ink-faint">
+                {plan.nb_abonnements_actifs} abonnement
+                {plan.nb_abonnements_actifs > 1 ? 's' : ''} actif
+                {plan.nb_abonnements_actifs > 1 ? 's' : ''}
+              </p>
+            </Card>
+          ))}
+        </div>
+      </PageBody>
 
-      {editing && (
-        <EditPlanModal plan={editing} onClose={() => setEditing(null)} />
-      )}
-    </div>
+      {editing && <EditPlanModal plan={editing} onClose={() => setEditing(null)} />}
+    </>
   )
 }

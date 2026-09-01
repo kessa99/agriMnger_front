@@ -1,24 +1,79 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f9fafb;
-  --foreground: #111827;
+/* ---------------------------------------------------------------
+   AgriManager — design tokens (direction « Rail sombre »)
+   Canvas chaud, vert profond unique, rail de navigation sombre.
+   --------------------------------------------------------------- */
+@theme {
+  /* Fonds */
+  --color-canvas: #f4f2ec;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fbfaf6;
+
+  /* Traits */
+  --color-line: #e4e0d6;
+  --color-line-soft: #ece8dd;
+  --color-line-strong: #d8d3c5;
+
+  /* Encres */
+  --color-ink: #16150f;
+  --color-ink-soft: #3a372e;
+  --color-ink-muted: #6f6a5c;
+  --color-ink-faint: #8a857a;
+
+  /* Rail de navigation */
+  --color-rail: #14251c;
+  --color-rail-soft: #1d3327;
+  --color-rail-line: #23392c;
+  --color-rail-line-strong: #2a4234;
+  --color-rail-hairline: #26402f;
+  --color-rail-accent: #2e5c45;
+  --color-rail-text: #e8ede9;
+  --color-rail-label: #89a094;
+  --color-rail-dim: #a9bcaf;
+  --color-rail-muted: #7f9689;
+
+  /* Accents sémantiques */
+  --color-forest: #2f6b4a;
+  --color-forest-deep: #1f4a33;
+  --color-brick: #a4553c;
+  --color-ocre: #b5762a;
+  --color-ocre-deep: #8a5a17;
+  --color-slate-ink: #3f5878;
+
+  /* Fonds de badges */
+  --color-tint-forest: #e7efe9;
+  --color-tint-ocre: #fdf6ea;
+  --color-tint-ocre-line: #ead9bd;
+  --color-tint-brick: #f6e9e4;
+  --color-tint-slate: #e8ecf3;
+  --color-tint-neutral: #eceee6;
+  --color-tint-mute: #efece4;
+
+  --font-sans: var(--font-public-sans), system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Les chiffres s'alignent en colonne dans les tableaux et les KPI */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Scrollbar fine */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #cfccc4;
   border-radius: 3px;
 }

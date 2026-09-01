@@ -1,136 +1,126 @@
 'use client'
 
 import { useAdminDashboard } from '@/hooks/useAdmin'
-import { Spinner } from '@/components/ui/Spinner'
-import { formatCurrency } from '@/lib/utils'
-
-function KpiCard({
-  label,
-  value,
-  icon,
-  sub,
-}: {
-  label: string
-  value: string | number
-  icon: string
-  sub?: string
-}) {
-  return (
-    <div className="rounded-xl bg-white border border-gray-100 shadow-sm p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm text-gray-500">{label}</p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
-          {sub && <p className="mt-0.5 text-xs text-gray-400">{sub}</p>}
-        </div>
-        <span className="text-2xl">{icon}</span>
-      </div>
-    </div>
-  )
-}
+import { LoadingBlock } from '@/components/ui/Spinner'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { PageBody } from '@/components/ui/PageBody'
+import { Card, CardHeader } from '@/components/ui/Card'
+import { StatCard } from '@/components/ui/StatCard'
+import { SignupsChart } from '@/components/dashboard/SignupsChart'
+import { formatCompact, formatNumber } from '@/lib/utils'
 
 export default function AdminDashboardPage() {
   const { data, isLoading } = useAdminDashboard()
 
-  if (isLoading) {
-    return (
-      <div className="flex h-64 items-center justify-center">
-        <Spinner size="lg" />
-      </div>
-    )
-  }
-
+  if (isLoading) return <LoadingBlock height="h-screen" />
   if (!data) return null
 
-  const totalInscriptions30j = data.nouvelles_inscriptions_30j.reduce(
-    (s, d) => s + d.count,
-    0
-  )
+  const inscriptions30j = data.nouvelles_inscriptions_30j.reduce((s, d) => s + d.count, 0)
 
   return (
-    <div className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard Admin</h1>
+    <>
+      <PageHeader title="Tableau de bord" subtitle="Vue d’ensemble de la plateforme" />
 
-      {/* KPIs */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <KpiCard
-          label="Exploitations"
-          value={data.total_exploitations}
-          sub={`${data.exploitations_actives} actives`}
-          icon="🏡"
-        />
-        <KpiCard
-          label="Utilisateurs"
-          value={data.total_users}
-          icon="👥"
-        />
-        <KpiCard
-          label="MRR"
-          value={formatCurrency(data.mrr)}
-          icon="💰"
-        />
-        <KpiCard
-          label="Inscriptions (30j)"
-          value={totalInscriptions30j}
-          icon="📈"
-        />
-      </div>
-
-      {/* Répartition plans */}
-      <div className="rounded-xl bg-white border border-gray-100 shadow-sm p-5">
-        <h2 className="mb-4 text-sm font-semibold text-gray-700">Répartition par plan</h2>
-        <div className="flex gap-6">
-          {Object.entries(data.repartition_plans).map(([plan, count]) => {
-            const colors: Record<string, string> = {
-              FREE: 'bg-gray-100 text-gray-700',
-              PRO: 'bg-blue-100 text-blue-700',
-              ENTERPRISE: 'bg-purple-100 text-purple-700',
-            }
-            return (
-              <div key={plan} className="text-center">
-                <span
-                  className={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${
-                    colors[plan] ?? 'bg-gray-100 text-gray-700'
-                  }`}
-                >
-                  {plan}
-                </span>
-                <p className="mt-1 text-2xl font-bold text-gray-900">{count}</p>
-                <p className="text-xs text-gray-400">
-                  {Math.round((count / data.total_exploitations) * 100)}%
-                </p>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Historique inscriptions 30j */}
-      {data.nouvelles_inscriptions_30j.length > 0 && (
-        <div className="rounded-xl bg-white border border-gray-100 shadow-sm p-5">
-          <h2 className="mb-4 text-sm font-semibold text-gray-700">
-            Nouvelles inscriptions (30 derniers jours)
-          </h2>
-          <div className="flex items-end gap-2 h-24">
-            {data.nouvelles_inscriptions_30j.map(({ date, count }) => {
-              const maxCount = Math.max(...data.nouvelles_inscriptions_30j.map((d) => d.count))
-              const height = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0
-              return (
-                <div key={date} className="flex flex-col items-center gap-1 flex-1">
-                  <span className="text-xs text-gray-500">{count}</span>
-                  <div
-                    className="w-full rounded-t bg-green-500"
-                    style={{ height: `${height}%`, minHeight: 4 }}
-                  />
-                  <span className="text-xs text-gray-400 truncate w-full text-center">
-                    {date.split('-').slice(1).join('/')}
-                  </span>
-                </div>
-              )
-            })}
+      <PageBody>
+        {/* Revenu récurrent */}
+        <div className="grid gap-6 rounded-2xl bg-rail px-6 py-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:items-end">
+          <div>
+            <div className="text-xs uppercase tracking-[0.06em] text-rail-label">
+              Revenu mensuel récurrent
+            </div>
+            <div className="tabular mt-2 text-[34px] font-bold leading-none tracking-[-0.02em] text-white">
+              {formatNumber(data.mrr)}
+            </div>
+            <div className="mt-1.5 text-[13px] text-rail-dim">FCFA · abonnements actifs</div>
+          </div>
+          <div className="border-rail-hairline sm:border-l sm:pl-5">
+            <div className="text-xs text-rail-label">Exploitations</div>
+            <div className="tabular mt-1 text-xl font-semibold text-[#eef3ef]">
+              {formatNumber(data.total_exploitations)}
+            </div>
+          </div>
+          <div className="border-rail-hairline sm:border-l sm:pl-5">
+            <div className="text-xs text-rail-label">Actives</div>
+            <div className="tabular mt-1 text-xl font-semibold text-[#eef3ef]">
+              {formatNumber(data.exploitations_actives)}
+            </div>
+          </div>
+          <div className="border-rail-hairline sm:border-l sm:pl-5">
+            <div className="text-xs text-rail-label">Utilisateurs</div>
+            <div className="tabular mt-1 text-xl font-semibold text-[#eef3ef]">
+              {formatNumber(data.total_users)}
+            </div>
           </div>
         </div>
-      )}
-    </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StatCard
+            icon="building"
+            label="Exploitations actives"
+            value={formatNumber(data.exploitations_actives)}
+            sub={`sur ${data.total_exploitations}`}
+            progress={
+              data.total_exploitations > 0
+                ? (data.exploitations_actives / data.total_exploitations) * 100
+                : 0
+            }
+          />
+          <StatCard
+            icon="users"
+            label="Utilisateurs"
+            value={formatNumber(data.total_users)}
+          />
+          <StatCard
+            icon="pulse"
+            label="Inscriptions (30 j)"
+            value={formatNumber(inscriptions30j)}
+            sub={`~${formatCompact(Math.round(inscriptions30j / 30))} / jour`}
+          />
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+          <Card className="px-5 py-4">
+            <h2 className="text-[13px] font-bold text-ink">Répartition par plan</h2>
+            <div className="mt-4 flex flex-col gap-3.5">
+              {Object.entries(data.repartition_plans).map(([plan, count]) => {
+                const pct =
+                  data.total_exploitations > 0
+                    ? Math.round((count / data.total_exploitations) * 100)
+                    : 0
+                return (
+                  <div key={plan}>
+                    <div className="flex items-baseline justify-between gap-3 text-[13px]">
+                      <span className="font-medium text-ink">{plan}</span>
+                      <span className="tabular text-ink-muted">
+                        {count} · {pct}%
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-[5px] overflow-hidden rounded-full bg-line-soft">
+                      <div className="h-full rounded-full bg-forest" style={{ width: `${pct}%` }} />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </Card>
+
+          {data.nouvelles_inscriptions_30j.length > 0 && (
+            <Card className="overflow-hidden">
+              <CardHeader
+                title="Nouvelles inscriptions"
+                action={
+                  <span className="tabular text-xs text-ink-muted">
+                    {inscriptions30j} sur 30 jours
+                  </span>
+                }
+              />
+              <div className="px-5 py-5">
+                <SignupsChart data={data.nouvelles_inscriptions_30j} />
+              </div>
+            </Card>
+          )}
+        </div>
+      </PageBody>
+    </>
   )
 }

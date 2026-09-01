@@ -1,9 +1,13 @@
+import { cn } from '@/lib/utils'
+
 interface ProgressBarProps {
   value: number
   max?: number
   label?: string
   showPercent?: boolean
-  color?: 'green' | 'blue' | 'yellow' | 'red'
+  /** Passe en ocre au-delà de 70%, en brique au-delà de 90%. */
+  alertOnHigh?: boolean
+  tone?: 'forest' | 'ocre' | 'brick'
 }
 
 export function ProgressBar({
@@ -11,35 +15,32 @@ export function ProgressBar({
   max = 100,
   label,
   showPercent = true,
-  color = 'green',
+  alertOnHigh = true,
+  tone = 'forest',
 }: ProgressBarProps) {
-  const pct = Math.min(100, Math.round((value / max) * 100))
+  const unlimited = max === -1
+  const pct = unlimited ? 0 : Math.min(100, Math.round((value / Math.max(max, 1)) * 100))
 
-  const colorClass = {
-    green: 'bg-green-500',
-    blue: 'bg-blue-500',
-    yellow: 'bg-yellow-500',
-    red: 'bg-red-500',
-  }[color]
-
-  const alertColor = pct >= 90 ? 'bg-red-500' : pct >= 70 ? 'bg-yellow-500' : colorClass
+  const tones = { forest: 'bg-forest', ocre: 'bg-ocre', brick: 'bg-brick' }
+  const barTone =
+    alertOnHigh && pct >= 90 ? tones.brick : alertOnHigh && pct >= 70 ? tones.ocre : tones[tone]
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       {label && (
-        <div className="flex justify-between text-xs text-gray-600">
-          <span>{label}</span>
+        <div className="flex items-baseline justify-between gap-2 text-xs">
+          <span className="text-ink-muted">{label}</span>
           {showPercent && (
-            <span>
-              {value} / {max === -1 ? '∞' : max}
+            <span className="tabular font-medium text-ink-soft">
+              {value} / {unlimited ? '∞' : max}
             </span>
           )}
         </div>
       )}
-      <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+      <div className="h-[5px] w-full overflow-hidden rounded-full bg-line-soft">
         <div
-          className={`h-full rounded-full transition-all ${alertColor}`}
-          style={{ width: `${max === -1 ? 0 : pct}%` }}
+          className={cn('h-full rounded-full transition-all', barTone)}
+          style={{ width: `${pct}%` }}
         />
       </div>
     </div>

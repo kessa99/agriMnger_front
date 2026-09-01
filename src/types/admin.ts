@@ -26,11 +26,12 @@ export interface AdminExploitation {
     prenom: string
     email: string
   }
+  // null si l'exploitation n'a aucun abonnement actif
   plan_actuel: {
     code: PlanCode
     nom: string
     statut: AbonnementStatut
-  }
+  } | null
   nb_users: number
   nb_cultures: number
 }

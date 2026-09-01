@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#e9e9e7; }
+  a { color:#2f6b4a; text-decoration:none; }
+  a:hover { color:#1f4a33; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background:#cfccc4; border-radius:3px; }
+</style>
+</helmet>
+
+<div style="padding:28px; display:flex; flex-direction:column; gap:16px; font-family:'Public Sans',system-ui,sans-serif;">
+
+  <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
+    <span style="font-size:14px; font-weight:700; color:#16150f;">AgriManager — direction 1b Rail sombre</span>
+    <span style="font-size:13px; color:#6f6a5c;">8 écrans, desktop + mobile · cliquez un écran ci-dessous</span>
+  </div>
+
+  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="8">
+      <button onClick="{{ t.go }}" style="border:1px solid {{ t.bd }}; background:{{ t.bg }}; color:{{ t.fg }}; border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">{{ t.label }}</button>
+    </sc-for>
+  </div>
+
+  <div style="display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;">
+
+    <div style="width:1180px; height:800px; flex:none; overflow:hidden; border-radius:10px; border:1px solid #dcd8d0; background:#f4f2ec; display:flex; box-shadow:0 8px 30px rgba(30,28,24,.10);">
+
+      <sc-if value="{{ isAuth }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; display:flex;">
+          <div style="width:44%; flex:none; background:#14251c; padding:44px 40px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="width:28px; height:28px; border-radius:7px; background:#2e5c45; display:inline-flex; align-items:center; justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8f0ea" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              </span>
+              <span style="font-size:16px; font-weight:700; color:#f2f4f0;">AgriManager</span>
+            </div>
+            <div>
+              <h2 style="margin:0; font-size:30px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-0.02em; text-wrap:pretty;">Toute la campagne agricole dans un seul carnet.</h2>
+              <p style="margin:14px 0 0; font-size:14px; color:#a9bcaf; line-height:1.6; max-width:34ch;">Cultures, parcelles, charges et recettes suivies au jour le jour, du semis à la vente.</p>
+            </div>
+            <div style="display:flex; gap:28px;">
+              <div>
+                <div style="font-size:20px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums;">18,4 ha</div>
+                <div style="font-size:12px; color:#7f9689;">suivis</div>
+              </div>
+              <div>
+                <div style="font-size:20px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums;">6</div>
+                <div style="font-size:12px; color:#7f9689;">cultures</div>
+              </div>
+              <div>
+                <div style="font-size:20px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums;">182</div>
+                <div style="font-size:12px; color:#7f9689;">transactions</div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1; background:#fbfaf6; display:flex; align-items:center; justify-content:center; padding:40px;">
+            <div style="width:100%; max-width:380px;">
+              <h1 style="margin:0; font-size:24px; font-weight:700; color:#16150f; letter-spacing:-0.015em;">Connexion</h1>
+              <p style="margin:6px 0 0; font-size:14px; color:#6f6a5c;">Accédez à votre exploitation.</p>
+              <div style="margin-top:26px; display:flex; flex-direction:column; gap:16px;">
+                <div>
+                  <label style="display:block; font-size:13px; font-weight:600; color:#3a372e; margin-bottom:6px;">Email</label>
+                  <input type="email" placeholder="aime@ferme.com" style="width:100%; box-sizing:border-box; border:1px solid #d8d3c5; background:#fff; border-radius:9px; padding:11px 13px; font-size:14px; font-family:inherit; color:#16150f; outline:none;">
+                </div>
+                <div>
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px;">
+                    <label style="font-size:13px; font-weight:600; color:#3a372e;">Mot de passe</label>
+                    <a href="#" style="font-size:12px; font-weight:600;">Oublié ?</a>
+                  </div>
+                  <input type="password" value="············" style="width:100%; box-sizing:border-box; border:1px solid #d8d3c5; background:#fff; border-radius:9px; padding:11px 13px; font-size:14px; font-family:inherit; color:#16150f; outline:none;">
+                </div>
+                <button style="border:none; background:#14251c; color:#fff; border-radius:9px; padding:12px 16px; font-size:14px; font-weight:600; font-family:inherit; cursor:pointer;">Se connecter</button>
+                <p style="margin:2px 0 0; text-align:center; font-size:13px; color:#6f6a5c;">Pas encore de compte ? <a href="#" style="font-weight:600;">Créer une exploitation</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1; display:flex; min-width:0;">
+
+          <aside style="width:232px; flex:none; box-sizing:border-box; background:#14251c; display:flex; flex-direction:column;">
+            <div style="padding:20px 18px 16px; display:flex; align-items:center; gap:10px;">
+              <span style="width:26px; height:26px; border-radius:7px; background:#2e5c45; display:inline-flex; align-items:center; justify-content:center;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8f0ea" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              </span>
+              <span style="font-size:15px; font-weight:600; color:#f2f4f0;">AgriManager</span>
+            </div>
+
+            <div style="padding:0 18px 12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#1d3327; border:1px solid #2a4234; border-radius:8px; padding:8px 10px;">
+                <div style="min-width:0;">
+                  <div style="font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#7f9689;">Exploitation</div>
+                  <div style="font-size:13px; font-weight:500; color:#e8ede9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ferme de Ngoundiane</div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7f9689" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+              </div>
+            </div>
+
+            <nav style="flex:1; padding:6px 12px; display:flex; flex-direction:column; gap:2px;">
+              <a href="#" onClick="{{ nav.dash.go }}" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.dash.w }}; background:{{ nav.dash.bg }}; color:{{ nav.dash.fg }};">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                <span>Tableau de bord</span>
+              </a>
+              <a href="#" onClick="{{ nav.cultures.go }}" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.cultures.w }}; background:{{ nav.cultures.bg }}; color:{{ nav.cultures.fg }};">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+                <span>Cultures</span>
+              </a>
+              <a href="#" onClick="{{ nav.activites.go }}" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.activites.w }}; background:{{ nav.activites.bg }}; color:{{ nav.activites.fg }};">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11"></path><path d="M9 12h11"></path><path d="M9 18h11"></path><path d="M4 6h1"></path><path d="M4 12h1"></path><path d="M4 18h1"></path></svg>
+                <span>Activités</span>
+              </a>
+              <a href="#" onClick="{{ nav.charges.go }}" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.charges.w }}; background:{{ nav.charges.bg }}; color:{{ nav.charges.fg }};">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v8"></path><path d="M9.5 10.5h5"></path><path d="M9.5 13.5h5"></path></svg>
+                <span>Charges</span>
+              </a>
+              <a href="#" onClick="{{ nav.transactions.go }}" style="display:flex; align-items:center; justify-content:space-between; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.transactions.w }}; background:{{ nav.transactions.bg }}; color:{{ nav.transactions.fg }};">
+                <span style="display:flex; align-items:center; gap:11px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16l-3-3"></path><path d="M20 16H4l3 3"></path></svg>
+                  <span>Transactions</span>
+                </span>
+                <span style="background:#3d2a12; color:#e0a252; border-radius:999px; padding:1px 7px; font-size:11px; font-weight:600;">91%</span>
+              </a>
+              <a href="#" onClick="{{ nav.surfaces.go }}" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.surfaces.w }}; background:{{ nav.surfaces.bg }}; color:{{ nav.surfaces.fg }};">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+                <span>Surfaces</span>
+              </a>
+              <a href="#" onClick="{{ nav.objectifs.go }}" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:{{ nav.objectifs.w }}; background:{{ nav.objectifs.bg }}; color:{{ nav.objectifs.fg }};">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+                <span>Objectifs</span>
+              </a>
+            </nav>
+
+            <div style="border-top:1px solid #23392c; padding:12px; display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; flex:none; border-radius:8px; background:#2e5c45; color:#e8f0ea; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">AD</div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:13px; font-weight:500; color:#e8ede9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Aimé Diallo</div>
+                <div style="font-size:11px; color:#7f9689;">Plan PRO</div>
+              </div>
+              <a href="#" onClick="{{ nav.login.go }}" style="display:flex; color:#7f9689;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M15 4h3a1 1 0 011 1v14a1 1 0 01-1 1h-3"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h9"></path></svg>
+              </a>
+            </div>
+          </aside>
+
+          <main style="flex:1; min-width:0; overflow:hidden; display:flex; flex-direction:column;">
+            <header style="padding:20px 28px; background:#fbfaf6; border-bottom:1px solid #e4e0d6; display:flex; align-items:flex-end; justify-content:space-between; gap:20px;">
+              <div>
+                <h1 style="margin:0; font-size:22px; font-weight:700; color:#16150f; letter-spacing:-0.015em;">{{ head.title }}</h1>
+                <p style="margin:3px 0 0; font-size:13px; color:#6f6a5c;">{{ head.sub }}</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button style="border:1px solid #d8d3c5; background:#fff; color:#3a372e; border-radius:8px; padding:8px 12px; font-size:13px; font-weight:500; font-family:inherit; cursor:pointer;">Exporter</button>
+                <button style="border:none; background:#14251c; color:#fff; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; display:flex; align-items:center; gap:7px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                  {{ head.action }}
+                </button>
+              </div>
+            </header>
+
+            <div style="flex:1; overflow-y:auto; padding:24px 28px 32px; display:flex; flex-direction:column; gap:18px; align-content:start;">
+
+              <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+                <div style="flex:none; background:#14251c; border-radius:14px; padding:22px 24px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px; align-items:end;">
+                  <div>
+                    <div style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#89a094;">Solde de campagne</div>
+                    <div style="margin-top:8px; font-size:34px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1;">1 550 000</div>
+                    <div style="margin-top:6px; font-size:13px; color:#a9bcaf;">FCFA · +18% vs campagne 2025</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Recettes</div>
+                    <div style="margin-top:4px; font-size:20px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">3 400 000</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Dépenses</div>
+                    <div style="margin-top:4px; font-size:20px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">1 850 000</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Charges</div>
+                    <div style="margin-top:4px; font-size:20px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">920 000</div>
+                  </div>
+                </div>
+
+                <div style="flex:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                    <div style="display:flex; align-items:center; gap:9px; color:#6f6a5c;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+                      <span style="font-size:13px; font-weight:500;">Cultures</span>
+                    </div>
+                    <div style="margin-top:10px; display:flex; align-items:baseline; gap:8px;">
+                      <span style="font-size:28px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">6</span>
+                      <span style="font-size:13px; color:#6f6a5c;">3 en cours</span>
+                    </div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                    <div style="display:flex; align-items:center; gap:9px; color:#6f6a5c;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+                      <span style="font-size:13px; font-weight:500;">Surfaces</span>
+                    </div>
+                    <div style="margin-top:10px; display:flex; align-items:baseline; gap:8px;">
+                      <span style="font-size:28px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">18,4</span>
+                      <span style="font-size:13px; color:#6f6a5c;">ha · 5 parcelles</span>
+                    </div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                    <div style="display:flex; align-items:center; gap:9px; color:#6f6a5c;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+                      <span style="font-size:13px; font-weight:500;">Objectif CA</span>
+                    </div>
+                    <div style="margin-top:10px; display:flex; align-items:baseline; gap:8px;">
+                      <span style="font-size:28px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">7,2 M</span>
+                      <span style="font-size:13px; color:#6f6a5c;">47% atteint</span>
+                    </div>
+                    <div style="margin-top:10px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:47%; height:100%; background:#b5762a;"></div></div>
+                  </div>
+                </div>
+
+                <div style="flex:none; display:grid; grid-template-columns:1.5fr 1fr; gap:16px; align-items:start;">
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; overflow:hidden;">
+                    <div style="padding:16px 20px; border-bottom:1px solid #ece8dd; display:flex; align-items:center; justify-content:space-between;">
+                      <h2 style="margin:0; font-size:13px; font-weight:700; color:#16150f;">Dernières transactions</h2>
+                      <a href="#" onClick="{{ nav.transactions.go }}" style="font-size:12px; font-weight:600;">Voir tout</a>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                      <thead>
+                        <tr style="color:#8a857a; font-size:11px; text-transform:uppercase; letter-spacing:.06em;">
+                          <th style="padding:10px 20px; text-align:left; font-weight:600;">Libellé</th>
+                          <th style="padding:10px 12px; text-align:left; font-weight:600;">Catégorie</th>
+                          <th style="padding:10px 12px; text-align:right; font-weight:600;">Montant</th>
+                          <th style="padding:10px 20px; text-align:right; font-weight:600;">Date</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <sc-for list="{{ txShort }}" as="t" hint-placeholder-count="4">
+                          <tr style="border-top:1px solid #ece8dd;">
+                            <td style="padding:12px 20px; color:#16150f; font-weight:500;">{{ t.libelle }}</td>
+                            <td style="padding:12px; color:#6f6a5c;">{{ t.categorie }}</td>
+                            <td style="padding:12px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; color:{{ t.color }};">{{ t.montant }}</td>
+                            <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">{{ t.dateShort }}</td>
+                          </tr>
+                        </sc-for>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div style="display:flex; flex-direction:column; gap:16px;">
+                    <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                      <h2 style="margin:0; font-size:13px; font-weight:700; color:#16150f;">Activités en cours</h2>
+                      <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+                        <sc-for list="{{ actShort }}" as="a" hint-placeholder-count="3">
+                          <div>
+                            <div style="display:flex; justify-content:space-between; gap:10px; font-size:13px; color:#3a372e;"><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ a.titre }}</span><span style="color:#6f6a5c; font-variant-numeric:tabular-nums;">{{ a.pct }}</span></div>
+                            <div style="margin-top:5px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="height:100%; background:#2f6b4a; width:{{ a.bar }};"></div></div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+
+                    <div style="background:#fdf6ea; border:1px solid #ead9bd; border-radius:12px; padding:16px 18px;">
+                      <div style="display:flex; align-items:center; gap:9px; color:#8a5a17;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg>
+                        <span style="font-size:13px; font-weight:700;">Plan PRO bientôt saturé</span>
+                      </div>
+                      <p style="margin:8px 0 0; font-size:13px; color:#6f6a5c; line-height:1.5;">182 transactions sur 200. Passez au plan supérieur pour continuer à enregistrer la campagne.</p>
+                      <div style="margin-top:10px; height:5px; border-radius:3px; background:#f0e2c8; overflow:hidden;"><div style="width:91%; height:100%; background:#b5762a;"></div></div>
+                      <button style="margin-top:12px; border:none; background:#b5762a; color:#fff; border-radius:8px; padding:8px 12px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer;">Voir les plans</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isCultures }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; gap:6px;">
+                    <span style="border:1px solid #d8d3c5; background:#fff; color:#16150f; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600;">Toutes 6</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">En cours 3</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Planifiées 2</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Terminées 1</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px; border:1px solid #d8d3c5; background:#fff; border-radius:8px; padding:7px 11px; width:240px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a857a" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+                    <span style="font-size:13px; color:#8a857a;">Rechercher une culture</span>
+                  </div>
+                </div>
+
+                <div style="flex:none; background:#fff; border:1px solid #e4e0d6; border-radius:12px; overflow:hidden;">
+                  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                      <tr style="color:#8a857a; font-size:11px; text-transform:uppercase; letter-spacing:.06em; background:#fbfaf6;">
+                        <th style="padding:11px 20px; text-align:left; font-weight:600;">Culture</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Variété</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Parcelle</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Cycle</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Statut</th>
+                        <th style="padding:11px 20px; text-align:right; font-weight:600;">Marge</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <sc-for list="{{ cultures }}" as="c" hint-placeholder-count="6">
+                        <tr style="border-top:1px solid #ece8dd;">
+                          <td style="padding:13px 20px;">
+                            <div style="font-weight:600; color:#16150f;">{{ c.nom }}</div>
+                            <div style="font-size:11px; color:#8a857a;">Saison {{ c.saison }}</div>
+                          </td>
+                          <td style="padding:13px 12px; color:#6f6a5c;">{{ c.variete }}</td>
+                          <td style="padding:13px 12px; color:#6f6a5c;">{{ c.parcelle }}</td>
+                          <td style="padding:13px 12px; color:#6f6a5c; font-variant-numeric:tabular-nums;">{{ c.cycle }}</td>
+                          <td style="padding:13px 12px;">
+                            <span style="display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; background:{{ c.badgeBg }}; color:{{ c.badgeFg }};">
+                              <span style="width:6px; height:6px; border-radius:999px; background:{{ c.badgeFg }};"></span>{{ c.statut }}
+                            </span>
+                          </td>
+                          <td style="padding:13px 20px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; color:{{ c.margeColor }};">{{ c.marge }}</td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isActivites }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; gap:6px;">
+                    <span style="border:1px solid #d8d3c5; background:#fff; color:#16150f; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600;">Toutes 14</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">En cours 5</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Planifiées 6</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Terminées 3</span>
+                  </div>
+                  <span style="font-size:12px; color:#6f6a5c;">Avancement moyen <span style="font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">62%</span></span>
+                </div>
+
+                <div style="flex:none; display:flex; flex-direction:column; gap:12px;">
+                  <sc-for list="{{ activites }}" as="a" hint-placeholder-count="4">
+                    <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px;">
+                        <div style="min-width:0;">
+                          <div style="display:flex; align-items:center; gap:10px;">
+                            <span style="font-size:15px; font-weight:700; color:#16150f;">{{ a.titre }}</span>
+                            <span style="display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; background:{{ a.badgeBg }}; color:{{ a.badgeFg }};">
+                              <span style="width:6px; height:6px; border-radius:999px; background:{{ a.badgeFg }};"></span>{{ a.statut }}
+                            </span>
+                          </div>
+                          <p style="margin:4px 0 0; font-size:13px; color:#6f6a5c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ a.description }}</p>
+                        </div>
+                        <div style="text-align:right; flex:none;">
+                          <div style="font-size:13px; color:#6f6a5c; font-variant-numeric:tabular-nums;">{{ a.dates }}</div>
+                          <div style="font-size:11px; color:#8a857a;">{{ a.culture }}</div>
+                        </div>
+                      </div>
+                      <div style="margin-top:14px; display:flex; align-items:center; gap:14px;">
+                        <div style="flex:1; height:6px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="height:100%; background:#2f6b4a; width:{{ a.bar }};"></div></div>
+                        <span style="font-size:13px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums; width:44px; text-align:right;">{{ a.pct }}</span>
+                        <span style="font-size:12px; color:#8a857a; width:88px; text-align:right;">{{ a.taches }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isCharges }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:none; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px;">
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Total charges</div>
+                    <div style="margin-top:4px; font-size:22px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">920 000</div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Poste le plus lourd</div>
+                    <div style="margin-top:4px; font-size:15px; font-weight:700; color:#16150f;">Engrais NPK</div>
+                    <div style="font-size:12px; color:#8a857a; font-variant-numeric:tabular-nums;">260 000 · 28%</div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Charge / hectare</div>
+                    <div style="margin-top:4px; font-size:22px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">50 000</div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Lignes saisies</div>
+                    <div style="margin-top:4px; font-size:22px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">24</div>
+                  </div>
+                </div>
+
+                <div style="flex:none; background:#fff; border:1px solid #e4e0d6; border-radius:12px; overflow:hidden;">
+                  <div style="padding:14px 20px; border-bottom:1px solid #ece8dd; display:flex; align-items:center; justify-content:space-between;">
+                    <h2 style="margin:0; font-size:13px; font-weight:700; color:#16150f;">Détail des charges</h2>
+                    <div style="display:flex; gap:6px;">
+                      <span style="border:1px solid #d8d3c5; background:#fbfaf6; color:#3a372e; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:500;">Toutes les cultures</span>
+                      <span style="border:1px solid #d8d3c5; background:#fbfaf6; color:#3a372e; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:500;">Campagne 2026</span>
+                    </div>
+                  </div>
+                  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                      <tr style="color:#8a857a; font-size:11px; text-transform:uppercase; letter-spacing:.06em;">
+                        <th style="padding:10px 20px; text-align:left; font-weight:600;">Poste</th>
+                        <th style="padding:10px 12px; text-align:left; font-weight:600;">Culture</th>
+                        <th style="padding:10px 12px; text-align:right; font-weight:600;">Qté</th>
+                        <th style="padding:10px 12px; text-align:right; font-weight:600;">P.U.</th>
+                        <th style="padding:10px 12px; text-align:right; font-weight:600;">Total</th>
+                        <th style="padding:10px 20px; text-align:right; font-weight:600;">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <sc-for list="{{ charges }}" as="c" hint-placeholder-count="6">
+                        <tr style="border-top:1px solid #ece8dd;">
+                          <td style="padding:12px 20px;">
+                            <div style="font-weight:600; color:#16150f;">{{ c.parametre }}</div>
+                            <div style="font-size:11px; color:#8a857a;">{{ c.description }}</div>
+                          </td>
+                          <td style="padding:12px; color:#6f6a5c;">{{ c.culture }}</td>
+                          <td style="padding:12px; text-align:right; color:#6f6a5c; font-variant-numeric:tabular-nums;">{{ c.quantite }}</td>
+                          <td style="padding:12px; text-align:right; color:#6f6a5c; font-variant-numeric:tabular-nums;">{{ c.unitaire }}</td>
+                          <td style="padding:12px; text-align:right; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">{{ c.total }}</td>
+                          <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">{{ c.date }}</td>
+                        </tr>
+                      </sc-for>
+                      <tr style="border-top:1px solid #d8d3c5; background:#fbfaf6;">
+                        <td style="padding:12px 20px; font-weight:700; color:#16150f;" colspan="4">Total</td>
+                        <td style="padding:12px; text-align:right; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">920 000</td>
+                        <td style="padding:12px 20px;"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isTransactions }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:none; background:#14251c; border-radius:14px; padding:20px 24px; display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:24px; align-items:end;">
+                  <div>
+                    <div style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#89a094;">Solde filtré</div>
+                    <div style="margin-top:6px; font-size:30px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1;">+1 550 000</div>
+                    <div style="margin-top:5px; font-size:13px; color:#a9bcaf;">182 écritures · campagne 2026</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Recettes</div>
+                    <div style="margin-top:4px; font-size:19px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">2 950 000</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Entrées</div>
+                    <div style="margin-top:4px; font-size:19px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">450 000</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Dépenses</div>
+                    <div style="margin-top:4px; font-size:19px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">1 850 000</div>
+                  </div>
+                </div>
+
+                <div style="flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; gap:6px;">
+                    <span style="border:1px solid #d8d3c5; background:#fff; color:#16150f; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600;">Tout</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Recettes</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Dépenses</span>
+                    <span style="border:1px solid transparent; color:#6f6a5c; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:500;">Entrées</span>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <span style="border:1px solid #d8d3c5; background:#fbfaf6; color:#3a372e; border-radius:7px; padding:6px 10px; font-size:12px; font-weight:500;">Toutes les cultures</span>
+                    <span style="border:1px solid #d8d3c5; background:#fbfaf6; color:#3a372e; border-radius:7px; padding:6px 10px; font-size:12px; font-weight:500;">Août 2026</span>
+                  </div>
+                </div>
+
+                <div style="flex:none; background:#fff; border:1px solid #e4e0d6; border-radius:12px; overflow:hidden;">
+                  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                      <tr style="color:#8a857a; font-size:11px; text-transform:uppercase; letter-spacing:.06em; background:#fbfaf6;">
+                        <th style="padding:11px 20px; text-align:left; font-weight:600;">Libellé</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Type</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Catégorie</th>
+                        <th style="padding:11px 12px; text-align:left; font-weight:600;">Culture</th>
+                        <th style="padding:11px 12px; text-align:right; font-weight:600;">Montant</th>
+                        <th style="padding:11px 20px; text-align:right; font-weight:600;">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <sc-for list="{{ transactions }}" as="t" hint-placeholder-count="6">
+                        <tr style="border-top:1px solid #ece8dd;">
+                          <td style="padding:12px 20px; color:#16150f; font-weight:500;">{{ t.libelle }}</td>
+                          <td style="padding:12px;">
+                            <span style="display:inline-flex; align-items:center; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; background:{{ t.badgeBg }}; color:{{ t.badgeFg }};">{{ t.type }}</span>
+                          </td>
+                          <td style="padding:12px; color:#6f6a5c;">{{ t.categorie }}</td>
+                          <td style="padding:12px; color:#6f6a5c;">{{ t.culture }}</td>
+                          <td style="padding:12px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; color:{{ t.color }};">{{ t.montant }}</td>
+                          <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">{{ t.date }}</td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isSurfaces }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Surface totale</div>
+                    <div style="margin-top:4px; font-size:22px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">18,40 ha</div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Parcelles</div>
+                    <div style="margin-top:4px; font-size:22px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">5</div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#6f6a5c;">Emblavé campagne 2026</div>
+                    <div style="margin-top:4px; font-size:22px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">13,70 ha</div>
+                    <div style="margin-top:8px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:74%; height:100%; background:#2f6b4a;"></div></div>
+                  </div>
+                </div>
+
+                <div style="flex:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+                  <sc-for list="{{ surfaces }}" as="s" hint-placeholder-count="5">
+                    <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; overflow:hidden;">
+                      <div style="height:80px; background:#eceee6; border-bottom:1px solid #e4e0d6; display:flex; align-items:center; justify-content:center; color:#a8a696; font-size:11px; letter-spacing:.06em; text-transform:uppercase;">Carte parcelle</div>
+                      <div style="padding:16px 18px;">
+                        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+                          <div style="min-width:0;">
+                            <div style="font-size:15px; font-weight:700; color:#16150f; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ s.designation }}</div>
+                            <div style="font-size:12px; color:#8a857a;">Saison {{ s.saison }} · {{ s.culture }}</div>
+                          </div>
+                          <span style="flex:none; background:#e7efe9; color:#2f6b4a; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums;">{{ s.superficie }}</span>
+                        </div>
+                        <div style="margin-top:12px; display:flex; align-items:center; gap:7px; font-size:12px; color:#6f6a5c;">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+                          <span>{{ s.localisation }}</span>
+                        </div>
+                        <div style="font-size:11px; color:#a8a696; font-variant-numeric:tabular-nums; margin-top:2px; padding-left:21px;">{{ s.coords }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isObjectifs }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:none; background:#14251c; border-radius:14px; padding:20px 24px; display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:24px; align-items:end;">
+                  <div>
+                    <div style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#89a094;">CA cible campagne</div>
+                    <div style="margin-top:6px; font-size:30px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1;">7 200 000</div>
+                    <div style="margin-top:5px; font-size:13px; color:#a9bcaf;">FCFA · 4 objectifs</div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Réalisé</div>
+                    <div style="margin-top:4px; font-size:19px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">3 400 000</div>
+                    <div style="margin-top:8px; height:5px; border-radius:3px; background:#26402f; overflow:hidden;"><div style="width:47%; height:100%; background:#b5762a;"></div></div>
+                  </div>
+                  <div style="border-left:1px solid #26402f; padding-left:20px;">
+                    <div style="font-size:12px; color:#89a094;">Reste à faire</div>
+                    <div style="margin-top:4px; font-size:19px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">3 800 000</div>
+                  </div>
+                </div>
+
+                <div style="flex:none; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                  <sc-for list="{{ objectifs }}" as="o" hint-placeholder-count="4">
+                    <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+                        <div>
+                          <div style="font-size:15px; font-weight:700; color:#16150f;">{{ o.speculation }}</div>
+                          <div style="font-size:12px; color:#8a857a;">Échéance {{ o.periode }}</div>
+                        </div>
+                        <span style="flex:none; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; background:{{ o.badgeBg }}; color:{{ o.badgeFg }};">{{ o.pct }}</span>
+                      </div>
+                      <div style="margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div style="border:1px solid #ece8dd; border-radius:9px; padding:10px 12px;">
+                          <div style="font-size:11px; color:#8a857a;">Quantité cible</div>
+                          <div style="margin-top:2px; font-size:15px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">{{ o.quantite }}</div>
+                        </div>
+                        <div style="border:1px solid #ece8dd; border-radius:9px; padding:10px 12px; background:#fbfaf6;">
+                          <div style="font-size:11px; color:#8a857a;">CA cible</div>
+                          <div style="margin-top:2px; font-size:15px; font-weight:700; color:#2f6b4a; font-variant-numeric:tabular-nums;">{{ o.ca }}</div>
+                        </div>
+                      </div>
+                      <div style="margin-top:12px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="height:100%; background:{{ o.barColor }}; width:{{ o.bar }};"></div></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+            </div>
+          </main>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="width:390px; height:800px; flex:none; border-radius:26px; border:1px solid #dcd8d0; background:#f4f2ec; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 30px rgba(30,28,24,.10);">
+
+      <sc-if value="{{ isAuth }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div style="background:#14251c; padding:44px 24px 32px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="width:28px; height:28px; border-radius:7px; background:#2e5c45; display:inline-flex; align-items:center; justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8f0ea" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              </span>
+              <span style="font-size:16px; font-weight:700; color:#f2f4f0;">AgriManager</span>
+            </div>
+            <h2 style="margin:28px 0 0; font-size:23px; font-weight:700; color:#fff; line-height:1.25; letter-spacing:-0.02em;">Toute la campagne dans un seul carnet.</h2>
+          </div>
+          <div style="flex:1; background:#fbfaf6; padding:26px 24px;">
+            <h1 style="margin:0; font-size:20px; font-weight:700; color:#16150f;">Connexion</h1>
+            <div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <label style="display:block; font-size:13px; font-weight:600; color:#3a372e; margin-bottom:6px;">Email</label>
+                <input type="email" placeholder="aime@ferme.com" style="width:100%; box-sizing:border-box; border:1px solid #d8d3c5; background:#fff; border-radius:9px; padding:13px; font-size:15px; font-family:inherit; color:#16150f; outline:none;">
+              </div>
+              <div>
+                <label style="display:block; font-size:13px; font-weight:600; color:#3a372e; margin-bottom:6px;">Mot de passe</label>
+                <input type="password" value="············" style="width:100%; box-sizing:border-box; border:1px solid #d8d3c5; background:#fff; border-radius:9px; padding:13px; font-size:15px; font-family:inherit; color:#16150f; outline:none;">
+              </div>
+              <button style="border:none; background:#14251c; color:#fff; border-radius:10px; padding:15px 16px; font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;">Se connecter</button>
+              <a href="#" style="text-align:center; font-size:13px; font-weight:600;">Mot de passe oublié ?</a>
+              <p style="margin:6px 0 0; text-align:center; font-size:13px; color:#6f6a5c;">Pas de compte ? <a href="#" style="font-weight:600;">Créer une exploitation</a></p>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <div style="background:#14251c; padding:16px 18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="min-width:0;">
+                <div style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#89a094;">Ferme de Ngoundiane</div>
+                <div style="font-size:17px; font-weight:700; color:#fff; margin-top:2px;">{{ head.title }}</div>
+              </div>
+              <div style="width:34px; height:34px; flex:none; border-radius:9px; background:#2e5c45; color:#e8f0ea; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">AD</div>
+            </div>
+            <div style="margin-top:14px; display:flex; align-items:end; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-size:12px; color:#89a094;">{{ mob.label }}</div>
+                <div style="font-size:27px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1.1;">{{ mob.value }}</div>
+              </div>
+              <div style="font-size:12px; color:#a9bcaf; text-align:right;">{{ mob.sub }}</div>
+            </div>
+          </div>
+
+          <div style="flex:1; min-height:0; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; align-content:start;">
+            <sc-for list="{{ mobList }}" as="m" hint-placeholder-count="6">
+              <div style="flex:none; background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:14px 16px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+                  <div style="min-width:0;">
+                    <div style="font-size:14px; font-weight:700; color:#16150f; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ m.title }}</div>
+                    <div style="font-size:12px; color:#8a857a; margin-top:2px;">{{ m.meta }}</div>
+                  </div>
+                  <div style="flex:none; text-align:right;">
+                    <div style="font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; color:{{ m.valueColor }};">{{ m.value }}</div>
+                    <sc-if value="{{ m.hasTag }}" hint-placeholder-val="{{ true }}">
+                      <span style="display:inline-block; margin-top:4px; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:600; background:{{ m.tagBg }}; color:{{ m.tagFg }};">{{ m.tag }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+                <sc-if value="{{ m.hasBar }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:12px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="height:100%; background:#2f6b4a; width:{{ m.bar }};"></div></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="flex:none; border-top:1px solid #e4e0d6; background:#fbfaf6; padding:8px 6px 14px; display:grid; grid-template-columns:repeat(5,1fr);">
+            <a href="#" onClick="{{ nav.dash.go }}" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; font-size:10px; font-weight:{{ nav.dash.mw }}; color:{{ nav.dash.mc }};">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+              Accueil
+            </a>
+            <a href="#" onClick="{{ nav.cultures.go }}" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; font-size:10px; font-weight:{{ nav.cultures.mw }}; color:{{ nav.cultures.mc }};">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              Cultures
+            </a>
+            <a href="#" onClick="{{ nav.activites.go }}" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; font-size:10px; font-weight:400; color:#8a857a;">
+              <span style="width:38px; height:38px; margin-top:-9px; border-radius:12px; background:#b5762a; color:#fff; display:flex; align-items:center; justify-content:center;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+              Ajouter
+            </a>
+            <a href="#" onClick="{{ nav.transactions.go }}" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; font-size:10px; font-weight:{{ nav.transactions.mw }}; color:{{ nav.transactions.mc }};">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16l-3-3"></path><path d="M20 16H4l3 3"></path></svg>
+              Finances
+            </a>
+            <a href="#" onClick="{{ nav.surfaces.go }}" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; font-size:10px; font-weight:{{ nav.surfaces.mw }}; color:{{ nav.surfaces.mc }};">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+              Surfaces
+            </a>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1640,&quot;height&quot;:940}}">
+class Component extends DCLogic {
+  state = { screen: 'dash' };
+
+  go(s) { return (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ screen: s }); }; }
+
+  renderVals() {
+    const s = this.state.screen;
+    const P = { green: '#2f6b4a', red: '#a4553c', ocre: '#b5762a', ink: '#16150f' };
+    const tag = {
+      encours: ['#e7efe9', '#2f6b4a'], planifie: ['#fdf6ea', '#8a5a17'],
+      termine: ['#eceee6', '#4f5c50'], abandonne: ['#efece4', '#8a857a'],
+      recette: ['#e7efe9', '#2f6b4a'], depense: ['#f6e9e4', '#a4553c'], entree: ['#e8ecf3', '#3f5878'],
+    };
+    const t = (k) => ({ badgeBg: tag[k][0], badgeFg: tag[k][1] });
+
+    const items = [
+      ['dash', 'Tableau de bord'], ['cultures', 'Cultures'], ['activites', 'Activités'],
+      ['charges', 'Charges'], ['transactions', 'Transactions'], ['surfaces', 'Surfaces'],
+      ['objectifs', 'Objectifs'], ['login', 'Connexion'],
+    ];
+    const nav = {};
+    items.forEach(([k]) => {
+      const on = s === k;
+      nav[k] = {
+        go: this.go(k), w: on ? 600 : 400,
+        bg: on ? '#2e5c45' : 'transparent', fg: on ? '#ffffff' : '#a9bcaf',
+        mw: on ? 700 : 400, mc: on ? '#14251c' : '#8a857a',
+      };
+    });
+
+    const heads = {
+      dash: ['Tableau de bord', 'Campagne 2026 · Thiès, Sénégal', 'Nouvelle transaction'],
+      cultures: ['Cultures', '6 cultures · campagne 2026', 'Nouvelle culture'],
+      activites: ['Activités', '14 activités · avancement moyen 62%', 'Nouvelle activité'],
+      charges: ['Charges', 'Total 920 000 FCFA · 24 lignes', 'Nouvelle charge'],
+      transactions: ['Transactions', '182 écritures · solde +1 550 000 FCFA', 'Nouvelle transaction'],
+      surfaces: ['Surfaces', '18,40 ha · 5 parcelles', 'Nouvelle surface'],
+      objectifs: ['Objectifs', 'CA cible 7 200 000 FCFA · 4 objectifs', 'Nouvel objectif'],
+      login: ['Connexion', '', ''],
+    };
+    const h = heads[s] || heads.dash;
+
+    const cultures = [
+      Object.assign({ nom: 'Maïs', saison: '2026', variete: 'Jaune précoce', parcelle: 'Bloc A', cycle: '12 mai → 20 sept.', statut: 'En cours', marge: '+1 692 000', margeColor: P.green }, t('encours')),
+      Object.assign({ nom: 'Arachide', saison: '2026', variete: '55-437', parcelle: 'Bloc B', cycle: '02 juin → 25 oct.', statut: 'En cours', marge: '+896 000', margeColor: P.green }, t('encours')),
+      Object.assign({ nom: 'Mil', saison: '2026', variete: 'Souna 3', parcelle: 'Bloc C', cycle: '18 juin → 30 nov.', statut: 'Planifié', marge: '—', margeColor: '#8a857a' }, t('planifie')),
+      Object.assign({ nom: 'Niébé', saison: '2026', variete: 'Melakh', parcelle: 'Bloc B', cycle: '05 juil. → 12 oct.', statut: 'En cours', marge: '+310 000', margeColor: P.green }, t('encours')),
+      Object.assign({ nom: 'Oignon', saison: '2025', variete: 'Galmi violet', parcelle: 'Bloc E', cycle: '05 nov. → 28 févr.', statut: 'Terminé', marge: '+1 040 000', margeColor: P.green }, t('termine')),
+      Object.assign({ nom: 'Tomate', saison: '2025', variete: 'Mongal', parcelle: 'Bloc E', cycle: '20 oct. → abandon', statut: 'Abandonné', marge: '−180 000', margeColor: P.red }, t('abandonne')),
+    ];
+
+    const activites = [
+      Object.assign({ titre: 'Semis parcelle Nord', description: 'Semis manuel en ligne, écartement 80 cm', dates: '12 → 18 mai 2026', culture: 'Maïs · Bloc A', statut: 'Terminé', pct: '100%', bar: '100%', taches: '6/6 tâches' }, t('termine')),
+      Object.assign({ titre: 'Désherbage bloc A', description: 'Désherbage mécanique puis manuel sur les bordures', dates: '02 → 09 juin 2026', culture: 'Maïs · Bloc A', statut: 'En cours', pct: '65%', bar: '65%', taches: '4/7 tâches' }, t('encours')),
+      Object.assign({ titre: 'Épandage engrais NPK', description: 'Application 150 kg/ha sur les 6 ha du bloc', dates: '15 → 17 juin 2026', culture: 'Maïs · Bloc A', statut: 'En cours', pct: '40%', bar: '40%', taches: '2/5 tâches' }, t('encours')),
+      Object.assign({ titre: 'Irrigation bas-fond', description: 'Motopompe, 3 passages hebdomadaires', dates: '20 juin → 15 sept.', culture: 'Arachide · Bloc B', statut: 'En cours', pct: '28%', bar: '28%', taches: '5/18 tâches' }, t('encours')),
+      Object.assign({ titre: 'Récolte arachide', description: 'Prévoir main d\u2019œuvre saisonnière et bâches de séchage', dates: '10 → 25 oct. 2026', culture: 'Arachide · Bloc B', statut: 'Planifié', pct: '0%', bar: '2%', taches: '0/9 tâches' }, t('planifie')),
+    ];
+
+    const charges = [
+      { parametre: 'Engrais NPK', description: '15-15-15, sacs de 50 kg', culture: 'Maïs', quantite: '400 kg', unitaire: '650', total: '260 000', date: '14 juin' },
+      { parametre: 'Location tracteur', description: 'Labour 6 ha', culture: '—', quantite: '6 ha', unitaire: '42 350', total: '254 100', date: '28 avr.' },
+      { parametre: 'Carburant', description: 'Gasoil motopompe', culture: 'Arachide', quantite: '210 l', unitaire: '990', total: '207 900', date: '20 juin' },
+      { parametre: 'Semences', description: 'Maïs jaune précoce certifié', culture: 'Maïs', quantite: '120 kg', unitaire: '900', total: '108 000', date: '10 mai' },
+      { parametre: 'Main d\u2019œuvre', description: 'Désherbage bloc A', culture: 'Maïs', quantite: '18 j', unitaire: '5 000', total: '90 000', date: '05 juin' },
+    ];
+
+    const transactions = [
+      Object.assign({ libelle: 'Vente maïs 4 t — marché de Thiès', type: 'Recette', categorie: 'Vente', culture: 'Maïs', montant: '+1 800 000', color: P.green, date: '02 août 2026', dateShort: '02 août' }, t('recette')),
+      Object.assign({ libelle: 'Vente arachide 1,5 t', type: 'Recette', categorie: 'Vente', culture: 'Arachide', montant: '+1 150 000', color: P.green, date: '28 juil. 2026', dateShort: '28 juil.' }, t('recette')),
+      Object.assign({ libelle: 'Appui campagne agricole', type: 'Entrée', categorie: 'Subvention', culture: '—', montant: '+450 000', color: P.green, date: '15 mai 2026', dateShort: '15 mai' }, t('entree')),
+      Object.assign({ libelle: 'Engrais NPK 400 kg', type: 'Dépense', categorie: 'Intrant', culture: 'Maïs', montant: '−260 000', color: P.red, date: '14 juin 2026', dateShort: '14 juin' }, t('depense')),
+      Object.assign({ libelle: 'Location tracteur — labour', type: 'Dépense', categorie: 'Matériel', culture: '—', montant: '−254 100', color: P.red, date: '28 avr. 2026', dateShort: '28 avr.' }, t('depense')),
+      Object.assign({ libelle: 'Gasoil motopompe', type: 'Dépense', categorie: 'Carburant', culture: 'Arachide', montant: '−207 900', color: P.red, date: '20 juin 2026', dateShort: '20 juin' }, t('depense')),
+    ];
+
+    const surfaces = [
+      { designation: 'Bloc A — Parcelle Nord', saison: '2026', culture: 'Maïs', superficie: '6,0 ha', localisation: 'Ngoundiane, Thiès', coords: '14.6928, -16.7561' },
+      { designation: 'Bloc B — Bas-fond', saison: '2026', culture: 'Arachide, Niébé', superficie: '4,2 ha', localisation: 'Ngoundiane, Thiès', coords: '14.6901, -16.7498' },
+      { designation: 'Bloc C — Plateau', saison: '2026', culture: 'Mil', superficie: '3,5 ha', localisation: 'Keur Moussa', coords: '14.7412, -17.0033' },
+      { designation: 'Bloc D — Verger', saison: '2025', culture: 'Manguiers', superficie: '2,7 ha', localisation: 'Ngoundiane, Thiès', coords: '14.6885, -16.7602' },
+      { designation: 'Bloc E — Maraîchage', saison: '2025', culture: 'Oignon, Tomate', superficie: '2,0 ha', localisation: 'Thiès Nord', coords: '14.8100, -16.9256' },
+    ];
+
+    const objectifs = [
+      { speculation: 'Maïs', periode: 'Septembre 2026', quantite: '12 000 kg', ca: '2 400 000', pct: '75%', bar: '75%', barColor: P.green, badgeBg: '#e7efe9', badgeFg: P.green },
+      { speculation: 'Arachide', periode: 'Octobre 2026', quantite: '8 000 kg', ca: '2 800 000', pct: '41%', bar: '41%', barColor: P.ocre, badgeBg: '#fdf6ea', badgeFg: '#8a5a17' },
+      { speculation: 'Mil', periode: 'Novembre 2026', quantite: '5 000 kg', ca: '1 000 000', pct: '0%', bar: '2%', barColor: P.ocre, badgeBg: '#fdf6ea', badgeFg: '#8a5a17' },
+      { speculation: 'Oignon', periode: 'Février 2026', quantite: '9 000 kg', ca: '1 000 000', pct: '104%', bar: '100%', barColor: P.green, badgeBg: '#e7efe9', badgeFg: P.green },
+    ];
+
+    const mobHeads = {
+      dash: { label: 'Solde de campagne', value: '1 550 000', sub: 'FCFA · +18%\u00a0vs 2025' },
+      cultures: { label: 'Cultures suivies', value: '6', sub: '3 en cours' },
+      activites: { label: 'Avancement moyen', value: '62%', sub: '14 activités' },
+      charges: { label: 'Total charges', value: '920 000', sub: 'FCFA · 24 lignes' },
+      transactions: { label: 'Solde filtré', value: '+1 550 000', sub: 'FCFA · 182 écritures' },
+      surfaces: { label: 'Surface totale', value: '18,40 ha', sub: '5 parcelles' },
+      objectifs: { label: 'CA cible', value: '7 200 000', sub: 'FCFA · 47% atteint' },
+    };
+
+    const bare = { hasTag: false, tag: '', tagBg: '', tagFg: '', hasBar: false, bar: '0%' };
+    const lists = {
+      dash: transactions.slice(0, 6).map((x) => Object.assign({}, bare, {
+        title: x.libelle, meta: x.categorie + ' · ' + x.date, value: x.montant, valueColor: x.color,
+      })),
+      cultures: cultures.map((c) => Object.assign({}, bare, {
+        title: c.nom, meta: c.variete + ' · ' + c.parcelle, value: c.marge, valueColor: c.margeColor,
+        hasTag: true, tag: c.statut, tagBg: c.badgeBg, tagFg: c.badgeFg,
+      })),
+      activites: activites.map((a) => Object.assign({}, bare, {
+        title: a.titre, meta: a.dates + ' · ' + a.taches, value: a.pct, valueColor: P.ink,
+        hasTag: true, tag: a.statut, tagBg: a.badgeBg, tagFg: a.badgeFg, hasBar: true, bar: a.bar,
+      })),
+      charges: charges.map((c) => Object.assign({}, bare, {
+        title: c.parametre, meta: c.quantite + ' × ' + c.unitaire + ' · ' + c.date, value: c.total, valueColor: P.ink,
+      })),
+      transactions: transactions.map((x) => Object.assign({}, bare, {
+        title: x.libelle, meta: x.categorie + ' · ' + x.date, value: x.montant, valueColor: x.color,
+        hasTag: true, tag: x.type, tagBg: x.badgeBg, tagFg: x.badgeFg,
+      })),
+      surfaces: surfaces.map((x) => Object.assign({}, bare, {
+        title: x.designation, meta: x.localisation + ' · ' + x.culture, value: x.superficie, valueColor: P.green,
+      })),
+      objectifs: objectifs.map((o) => Object.assign({}, bare, {
+        title: o.speculation, meta: 'Échéance ' + o.periode + ' · ' + o.quantite, value: o.ca, valueColor: P.green,
+        hasBar: true, bar: o.bar,
+      })),
+    };
+
+    return {
+      nav,
+      tabs: items.map(([k, l]) => ({
+        label: l, go: this.go(k),
+        bg: s === k ? '#14251c' : '#fff', fg: s === k ? '#fff' : '#3a372e',
+        bd: s === k ? '#14251c' : '#d8d3c5',
+      })),
+      isApp: s !== 'login', isAuth: s === 'login',
+      isDash: s === 'dash', isCultures: s === 'cultures', isActivites: s === 'activites',
+      isCharges: s === 'charges', isTransactions: s === 'transactions',
+      isSurfaces: s === 'surfaces', isObjectifs: s === 'objectifs',
+      head: { title: h[0], sub: h[1], action: h[2] },
+      mob: mobHeads[s] || mobHeads.dash,
+      mobList: lists[s] || lists.dash,
+      cultures, activites, charges, transactions, surfaces, objectifs,
+      txShort: transactions.slice(0, 4),
+      actShort: activites.filter((a) => a.statut === 'En cours').slice(0, 3),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

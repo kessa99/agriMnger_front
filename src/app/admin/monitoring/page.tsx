@@ -1,125 +1,50 @@
 'use client'
 
 import { useAdminMonitoring } from '@/hooks/useAdmin'
-import { Spinner } from '@/components/ui/Spinner'
-import { formatDate } from '@/lib/utils'
+import { Card } from '@/components/ui/Card'
+import { Icon } from '@/components/ui/Icon'
+import { LoadingBlock } from '@/components/ui/Spinner'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { PageBody } from '@/components/ui/PageBody'
+import { PlanBadge } from '@/components/admin/PlanBadge'
+import { cn, formatDate, formatNumber } from '@/lib/utils'
 
-export default function MonitoringPage() {
-  const { data, isLoading } = useAdminMonitoring()
-
-  if (isLoading) {
-    return (
-      <div className="flex h-64 items-center justify-center">
-        <Spinner size="lg" />
-      </div>
-    )
+function SectionHeader({
+  title,
+  count,
+  tone,
+}: {
+  title: string
+  count: number
+  tone: 'brick' | 'ocre' | 'neutral'
+}) {
+  const tones = {
+    brick: 'bg-tint-brick text-brick',
+    ocre: 'bg-tint-ocre text-ocre-deep',
+    neutral: 'bg-tint-neutral text-[#4f5c50]',
   }
-
-  if (!data) return null
-
   return (
-    <div className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Monitoring</h1>
+    <div className="flex items-center justify-between gap-3 border-b border-line-soft px-5 py-4">
+      <h2 className="text-[13px] font-bold text-ink">{title}</h2>
+      <span
+        className={cn(
+          'tabular rounded-full px-2.5 py-0.5 text-xs font-semibold',
+          count > 0 ? tones[tone] : 'bg-tint-neutral text-ink-faint'
+        )}
+      >
+        {count}
+      </span>
+    </div>
+  )
+}
 
-      {/* Alertes limites */}
-      <div className="rounded-xl bg-white border border-gray-100 shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-3 flex items-center gap-2">
-          <span className="text-lg">⚠️</span>
-          <h2 className="font-semibold text-gray-900">
-            Alertes limites de plan
-            {data.alertes_limites.length > 0 && (
-              <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-600">
-                {data.alertes_limites.length}
-              </span>
-            )}
-          </h2>
-        </div>
-        <div className="p-5">
-          {data.alertes_limites.length === 0 ? (
-            <p className="text-sm text-gray-400">Aucune alerte. Tout va bien ✓</p>
-          ) : (
-            <div className="space-y-3">
-              {data.alertes_limites.map((a, i) => (
-                <div
-                  key={i}
-                  className="rounded-lg border border-orange-100 bg-orange-50 px-4 py-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-medium text-gray-900">{a.exploitation_nom}</p>
-                      <p className="text-xs text-gray-500">
-                        Plan {a.plan_code} · {a.ressource}
-                      </p>
-                    </div>
-                    <span
-                      className={`text-lg font-bold ${
-                        a.pourcentage >= 100 ? 'text-red-600' : 'text-orange-600'
-                      }`}
-                    >
-                      {a.pourcentage.toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 rounded-full bg-orange-200 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${
-                        a.pourcentage >= 100 ? 'bg-red-500' : 'bg-orange-500'
-                      }`}
-                      style={{ width: `${Math.min(100, a.pourcentage)}%` }}
-                    />
-                  </div>
-                  <p className="mt-1 text-xs text-gray-500">
-                    {a.utilise} / {a.limite} utilisé(s)
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Abonnements expirant dans 7j */}
-      <div className="rounded-xl bg-white border border-gray-100 shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-3 flex items-center gap-2">
-          <span className="text-lg">🔴</span>
-          <h2 className="font-semibold text-gray-900">
-            Expirent dans 7 jours
-            {data.abonnements_expirant_7j.length > 0 && (
-              <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-600">
-                {data.abonnements_expirant_7j.length}
-              </span>
-            )}
-          </h2>
-        </div>
-        <div className="p-5">
-          {data.abonnements_expirant_7j.length === 0 ? (
-            <p className="text-sm text-gray-400">Aucun abonnement critique.</p>
-          ) : (
-            <AbonnementList items={data.abonnements_expirant_7j} urgent />
-          )}
-        </div>
-      </div>
-
-      {/* Abonnements expirant dans 30j */}
-      <div className="rounded-xl bg-white border border-gray-100 shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-3 flex items-center gap-2">
-          <span className="text-lg">🟡</span>
-          <h2 className="font-semibold text-gray-900">
-            Expirent dans 30 jours
-            {data.abonnements_expirant_30j.length > 0 && (
-              <span className="ml-2 rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-700">
-                {data.abonnements_expirant_30j.length}
-              </span>
-            )}
-          </h2>
-        </div>
-        <div className="p-5">
-          {data.abonnements_expirant_30j.length === 0 ? (
-            <p className="text-sm text-gray-400">Aucun abonnement à surveiller.</p>
-          ) : (
-            <AbonnementList items={data.abonnements_expirant_30j} urgent={false} />
-          )}
-        </div>
-      </div>
+function RienASignaler({ message }: { message: string }) {
+  return (
+    <div className="flex items-center gap-2.5 px-5 py-8 text-[13px] text-ink-faint">
+      <span className="text-forest">
+        <Icon name="check" size={16} strokeWidth={2.2} />
+      </span>
+      {message}
     </div>
   )
 }
@@ -137,27 +62,131 @@ function AbonnementList({
   urgent: boolean
 }) {
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col divide-y divide-line-soft">
       {items.map((a, i) => (
-        <div
-          key={i}
-          className={`flex items-center justify-between rounded-lg border px-4 py-3 ${
-            urgent ? 'border-red-100 bg-red-50' : 'border-yellow-100 bg-yellow-50'
-          }`}
-        >
-          <div>
-            <p className="font-medium text-gray-900">{a.exploitation_nom}</p>
-            <p className="text-xs text-gray-500">
-              Plan {a.plan_code} · expire le {formatDate(a.date_fin)}
-            </p>
+        <div key={i} className="flex items-center justify-between gap-4 px-5 py-3.5">
+          <div className="min-w-0">
+            <p className="truncate text-[13px] font-semibold text-ink">{a.exploitation_nom}</p>
+            <p className="text-[11px] text-ink-faint">Expire le {formatDate(a.date_fin)}</p>
           </div>
-          <span
-            className={`text-sm font-bold ${urgent ? 'text-red-600' : 'text-yellow-700'}`}
-          >
-            J−{a.jours_restants}
-          </span>
+          <div className="flex flex-none items-center gap-3">
+            <PlanBadge code={a.plan_code} />
+            <span
+              className={cn(
+                'tabular text-[13px] font-bold',
+                urgent ? 'text-brick' : 'text-ocre-deep'
+              )}
+            >
+              J−{a.jours_restants}
+            </span>
+          </div>
         </div>
       ))}
     </div>
+  )
+}
+
+export default function MonitoringPage() {
+  const { data, isLoading } = useAdminMonitoring()
+
+  if (isLoading) return <LoadingBlock height="h-screen" />
+  if (!data) return null
+
+  const alertesCritiques = data.alertes_limites.filter((a) => a.pourcentage >= 100).length
+
+  return (
+    <>
+      <PageHeader
+        title="Monitoring"
+        subtitle={
+          data.alertes_limites.length === 0 && data.abonnements_expirant_7j.length === 0
+            ? 'Rien à signaler'
+            : `${data.alertes_limites.length} limite${
+                data.alertes_limites.length > 1 ? 's' : ''
+              } sous surveillance${
+                alertesCritiques > 0 ? ` · ${alertesCritiques} dépassée(s)` : ''
+              }`
+        }
+      />
+
+      <PageBody>
+        {/* Limites de plan */}
+        <Card className="overflow-hidden">
+          <SectionHeader
+            title="Limites de plan"
+            count={data.alertes_limites.length}
+            tone={alertesCritiques > 0 ? 'brick' : 'ocre'}
+          />
+          {data.alertes_limites.length === 0 ? (
+            <RienASignaler message="Aucune exploitation proche de ses limites." />
+          ) : (
+            <div className="flex flex-col divide-y divide-line-soft">
+              {data.alertes_limites.map((a, i) => {
+                const critique = a.pourcentage >= 100
+                return (
+                  <div key={i} className="px-5 py-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <p className="truncate text-[13px] font-semibold text-ink">
+                          {a.exploitation_nom}
+                        </p>
+                        <p className="text-[11px] text-ink-faint">
+                          {a.ressource} · {formatNumber(a.utilise)} sur {formatNumber(a.limite)}
+                        </p>
+                      </div>
+                      <div className="flex flex-none items-center gap-3">
+                        <PlanBadge code={a.plan_code} />
+                        <span
+                          className={cn(
+                            'tabular text-[15px] font-bold',
+                            critique ? 'text-brick' : 'text-ocre-deep'
+                          )}
+                        >
+                          {a.pourcentage.toFixed(0)}%
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mt-2.5 h-[5px] overflow-hidden rounded-full bg-line-soft">
+                      <div
+                        className={cn('h-full rounded-full', critique ? 'bg-brick' : 'bg-ocre')}
+                        style={{ width: `${Math.min(100, a.pourcentage)}%` }}
+                      />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </Card>
+
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <Card className="overflow-hidden">
+            <SectionHeader
+              title="Expirent dans 7 jours"
+              count={data.abonnements_expirant_7j.length}
+              tone="brick"
+            />
+            {data.abonnements_expirant_7j.length === 0 ? (
+              <RienASignaler message="Aucun abonnement critique." />
+            ) : (
+              <AbonnementList items={data.abonnements_expirant_7j} urgent />
+            )}
+          </Card>
+
+          <Card className="overflow-hidden">
+            <SectionHeader
+              title="Expirent dans 30 jours"
+              count={data.abonnements_expirant_30j.length}
+              tone="ocre"
+            />
+            {data.abonnements_expirant_30j.length === 0 ? (
+              <RienASignaler message="Aucun abonnement à surveiller." />
+            ) : (
+              <AbonnementList items={data.abonnements_expirant_30j} urgent={false} />
+            )}
+          </Card>
+        </div>
+      </PageBody>
+    </>
   )
 }

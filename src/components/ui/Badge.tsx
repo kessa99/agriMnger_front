@@ -1,40 +1,42 @@
 import { CultureStatut, ActiviteStatut, TransactionType, AbonnementStatut } from '@/types/api'
+import { cn } from '@/lib/utils'
 
-type BadgeVariant = 'green' | 'yellow' | 'blue' | 'red' | 'gray' | 'purple'
+type BadgeVariant = 'forest' | 'ocre' | 'slate' | 'brick' | 'neutral' | 'mute'
 
+/** Pastilles sourdes de la maquette : fond teinté, texte de la même famille. */
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  green: 'bg-green-100 text-green-800',
-  yellow: 'bg-yellow-100 text-yellow-800',
-  blue: 'bg-blue-100 text-blue-800',
-  red: 'bg-red-100 text-red-800',
-  gray: 'bg-gray-100 text-gray-700',
-  purple: 'bg-purple-100 text-purple-800',
+  forest: 'bg-tint-forest text-forest',
+  ocre: 'bg-tint-ocre text-ocre-deep',
+  slate: 'bg-tint-slate text-slate-ink',
+  brick: 'bg-tint-brick text-brick',
+  neutral: 'bg-tint-neutral text-[#4f5c50]',
+  mute: 'bg-tint-mute text-ink-faint',
 }
 
 const CULTURE_STATUT_VARIANT: Record<CultureStatut, BadgeVariant> = {
-  PLANIFIE: 'yellow',
-  EN_COURS: 'blue',
-  TERMINE: 'green',
-  ABANDONNE: 'gray',
+  PLANIFIE: 'ocre',
+  EN_COURS: 'forest',
+  TERMINE: 'neutral',
+  ABANDONNE: 'mute',
 }
 
 const ACTIVITE_STATUT_VARIANT: Record<ActiviteStatut, BadgeVariant> = {
-  PLANIFIE: 'yellow',
-  EN_COURS: 'blue',
-  TERMINE: 'green',
+  PLANIFIE: 'ocre',
+  EN_COURS: 'forest',
+  TERMINE: 'neutral',
 }
 
 const TRANSACTION_TYPE_VARIANT: Record<TransactionType, BadgeVariant> = {
-  DEPENSE: 'red',
-  ENTREE: 'blue',
-  RECETTE: 'green',
+  DEPENSE: 'brick',
+  ENTREE: 'slate',
+  RECETTE: 'forest',
 }
 
 const ABONNEMENT_STATUT_VARIANT: Record<AbonnementStatut, BadgeVariant> = {
-  ACTIF: 'green',
-  EXPIRE: 'gray',
-  SUSPENDU: 'yellow',
-  ANNULE: 'red',
+  ACTIF: 'forest',
+  EXPIRE: 'mute',
+  SUSPENDU: 'ocre',
+  ANNULE: 'brick',
 }
 
 interface BadgeProps {
@@ -43,6 +45,8 @@ interface BadgeProps {
   activiteStatut?: ActiviteStatut
   transactionType?: TransactionType
   abonnementStatut?: AbonnementStatut
+  /** Point de couleur devant le libellé — utilisé dans les tableaux de statut. */
+  dot?: boolean
   children: React.ReactNode
 }
 
@@ -52,6 +56,7 @@ export function Badge({
   activiteStatut,
   transactionType,
   abonnementStatut,
+  dot = false,
   children,
 }: BadgeProps) {
   const v =
@@ -60,12 +65,16 @@ export function Badge({
     (activiteStatut ? ACTIVITE_STATUT_VARIANT[activiteStatut] : undefined) ??
     (transactionType ? TRANSACTION_TYPE_VARIANT[transactionType] : undefined) ??
     (abonnementStatut ? ABONNEMENT_STATUT_VARIANT[abonnementStatut] : undefined) ??
-    'gray'
+    'mute'
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${VARIANT_CLASSES[v]}`}
+      className={cn(
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold',
+        VARIANT_CLASSES[v]
+      )}
     >
+      {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
       {children}
     </span>
   )

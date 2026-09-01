@@ -47,3 +47,31 @@ export function isPlanLimitError(error: unknown): boolean {
   }
   return false
 }
+
+/** Concatène des classes conditionnelles. */
+export function cn(...classes: Array<string | false | null | undefined>): string {
+  return classes.filter(Boolean).join(' ')
+}
+
+/** Formate un nombre en français, sans devise. */
+export function formatNumber(value: number, decimals = 0): string {
+  return new Intl.NumberFormat('fr-FR', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(value)
+}
+
+/** Formate un montant en version courte : 7,2 M · 850 k. */
+export function formatCompact(amount: number): string {
+  const abs = Math.abs(amount)
+  if (abs >= 1_000_000) return `${formatNumber(amount / 1_000_000, 1)} M`
+  if (abs >= 10_000) return `${formatNumber(amount / 1000)} k`
+  return formatNumber(amount)
+}
+
+/** Date courte pour les tableaux : 12 mai. */
+export function formatDateShort(dateStr: string): string {
+  return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'short' }).format(
+    new Date(dateStr)
+  )
+}

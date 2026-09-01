@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#e9e9e7; }
+  a { color:#1f5f43; text-decoration:none; }
+  a:hover { color:#153f2d; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background:#cfccc4; border-radius:3px; }
+</style>
+</helmet>
+
+<section style="padding:32px; display:flex; flex-direction:column; gap:20px; font-family:'Instrument Sans',system-ui,sans-serif;">
+  <div style="display:flex; align-items:baseline; gap:12px;">
+    <span style="font-size:14px; font-weight:600; color:#1a1a18;">Refonte AgriManager — 2 directions</span>
+    <span style="font-size:13px; color:#75726b;">même structure, style rafraîchi · icônes lignes · desktop + mobile</span>
+  </div>
+
+  <div style="display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap;">
+
+    <div id="1a" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:22px; border-radius:5px; background:#1f5f43; color:#fff; font-size:12px; font-weight:600;">1a</span>
+        <span style="font-size:14px; font-weight:600; color:#1a1a18;">Champ clair</span>
+        <span style="font-size:13px; color:#75726b;">canvas chaud, traits fins, vert profond unique, chiffres tabulaires</span>
+      </div>
+
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:1180px; height:800px; overflow:hidden; border-radius:10px; border:1px solid #dcd8d0; background:#f7f6f3; display:flex; font-family:'Instrument Sans',system-ui,sans-serif; box-shadow:0 8px 30px rgba(30,28,24,.10);">
+
+          <aside style="width:232px; flex:none; box-sizing:border-box; background:#fff; border-right:1px solid #e6e3dd; display:flex; flex-direction:column;">
+            <div style="padding:20px 18px 16px; display:flex; align-items:center; gap:10px;">
+              <span style="width:26px; height:26px; border-radius:7px; background:#1f5f43; display:inline-flex; align-items:center; justify-content:center;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              </span>
+              <span style="font-size:15px; font-weight:600; color:#1a1a18; letter-spacing:-0.01em;">AgriManager</span>
+            </div>
+
+            <div style="padding:0 18px 10px;">
+              <div style="font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#a3a09a;">Exploitation</div>
+              <div style="margin-top:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid #e6e3dd; border-radius:8px; padding:8px 10px;">
+                <span style="font-size:13px; font-weight:500; color:#1a1a18; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ferme de Ngoundiane</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3a09a" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+              </div>
+            </div>
+
+            <nav style="flex:1; padding:8px 12px; display:flex; flex-direction:column; gap:2px;">
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:600; background:#e9efeb; color:#1f5f43;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                <span>Tableau de bord</span>
+              </a>
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:500; color:#5c5952;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+                <span>Cultures</span>
+              </a>
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:500; color:#5c5952;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11"></path><path d="M9 12h11"></path><path d="M9 18h11"></path><path d="M4 6h1"></path><path d="M4 12h1"></path><path d="M4 18h1"></path></svg>
+                <span>Activités</span>
+              </a>
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:500; color:#5c5952;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v8"></path><path d="M9.5 10.5h5"></path><path d="M9.5 13.5h5"></path></svg>
+                <span>Charges</span>
+              </a>
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:500; color:#5c5952;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16l-3-3"></path><path d="M20 16H4l3 3"></path></svg>
+                <span>Transactions</span>
+              </a>
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:500; color:#5c5952;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+                <span>Surfaces</span>
+              </a>
+              <a href="#1a" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:500; color:#5c5952;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+                <span>Objectifs</span>
+              </a>
+            </nav>
+
+            <div style="border-top:1px solid #e6e3dd; padding:12px; display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; flex:none; border-radius:8px; background:#e9efeb; color:#1f5f43; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">AD</div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:13px; font-weight:500; color:#1a1a18; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Aimé Diallo</div>
+                <div style="font-size:11px; color:#8b8880; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Plan PRO</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a09a" stroke-width="1.7" stroke-linecap="round"><path d="M15 4h3a1 1 0 011 1v14a1 1 0 01-1 1h-3"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h9"></path></svg>
+            </div>
+          </aside>
+
+          <main style="flex:1; overflow:hidden; display:flex; flex-direction:column;">
+            <header style="padding:20px 28px; border-bottom:1px solid #e6e3dd; display:flex; align-items:flex-end; justify-content:space-between; gap:20px;">
+              <div>
+                <h1 style="margin:0; font-size:22px; font-weight:600; color:#1a1a18; letter-spacing:-0.015em;">Tableau de bord</h1>
+                <p style="margin:3px 0 0; font-size:13px; color:#75726b;">Campagne 2026 · Thiès, Sénégal · mise à jour il y a 4 min</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button style="border:1px solid #dcd8d0; background:#fff; color:#3c3a35; border-radius:8px; padding:8px 12px; font-size:13px; font-weight:500; font-family:inherit; cursor:pointer; display:flex; align-items:center; gap:7px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 4v12"></path><path d="M7 12l5 5 5-5"></path><path d="M4 20h16"></path></svg>
+                  Exporter
+                </button>
+                <button style="border:none; background:#1f5f43; color:#fff; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; display:flex; align-items:center; gap:7px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                  Nouvelle transaction
+                </button>
+              </div>
+            </header>
+
+            <div style="flex:1; overflow-y:auto; padding:24px 28px 32px; display:flex; flex-direction:column; gap:20px;">
+
+              <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; overflow:hidden;">
+                <div style="padding:18px 20px; border-right:1px solid #eeebe5;">
+                  <div style="font-size:12px; font-weight:500; color:#75726b;">Solde de campagne</div>
+                  <div style="margin-top:6px; font-size:30px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;">1 550 000<span style="font-size:15px; font-weight:500; color:#75726b; margin-left:6px;">FCFA</span></div>
+                  <div style="margin-top:8px; display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:500; color:#1f5f43; background:#e9efeb; border-radius:999px; padding:3px 8px;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    +18% vs 2025
+                  </div>
+                </div>
+                <div style="padding:18px 20px; border-right:1px solid #eeebe5;">
+                  <div style="font-size:12px; font-weight:500; color:#75726b;">Recettes</div>
+                  <div style="margin-top:6px; font-size:20px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums;">3 400 000</div>
+                  <div style="margin-top:8px; height:4px; border-radius:2px; background:#e9efeb; overflow:hidden;"><div style="width:100%; height:100%; background:#1f5f43;"></div></div>
+                </div>
+                <div style="padding:18px 20px; border-right:1px solid #eeebe5;">
+                  <div style="font-size:12px; font-weight:500; color:#75726b;">Dépenses</div>
+                  <div style="margin-top:6px; font-size:20px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums;">1 850 000</div>
+                  <div style="margin-top:8px; height:4px; border-radius:2px; background:#efe7e4; overflow:hidden;"><div style="width:54%; height:100%; background:#a4553c;"></div></div>
+                </div>
+                <div style="padding:18px 20px;">
+                  <div style="font-size:12px; font-weight:500; color:#75726b;">Charges</div>
+                  <div style="margin-top:6px; font-size:20px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums;">920 000</div>
+                  <div style="margin-top:8px; height:4px; border-radius:2px; background:#efe7e4; overflow:hidden;"><div style="width:27%; height:100%; background:#c08b4a;"></div></div>
+                </div>
+              </div>
+
+              <div style="flex:none; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:18px 20px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between;">
+                    <h2 style="margin:0; font-size:13px; font-weight:600; color:#1a1a18;">Cultures</h2>
+                    <a href="#1a" style="font-size:12px; font-weight:500;">Voir tout</a>
+                  </div>
+                  <div style="margin-top:14px; display:flex; align-items:baseline; gap:8px;">
+                    <span style="font-size:26px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums;">6</span>
+                    <span style="font-size:13px; color:#75726b;">dont 3 en cours</span>
+                  </div>
+                  <div style="margin-top:14px; display:flex; gap:6px;">
+                    <div style="flex:3; height:6px; border-radius:3px; background:#1f5f43;"></div>
+                    <div style="flex:2; height:6px; border-radius:3px; background:#c08b4a;"></div>
+                    <div style="flex:1; height:6px; border-radius:3px; background:#dcd8d0;"></div>
+                  </div>
+                  <div style="margin-top:10px; display:flex; gap:14px; font-size:12px; color:#75726b; flex-wrap:wrap;">
+                    <span style="display:flex; align-items:center; gap:6px;"><span style="width:7px; height:7px; border-radius:2px; background:#1f5f43;"></span>En cours 3</span>
+                    <span style="display:flex; align-items:center; gap:6px;"><span style="width:7px; height:7px; border-radius:2px; background:#c08b4a;"></span>Planifié 2</span>
+                    <span style="display:flex; align-items:center; gap:6px;"><span style="width:7px; height:7px; border-radius:2px; background:#dcd8d0;"></span>Terminé 1</span>
+                  </div>
+                </div>
+
+                <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:18px 20px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between;">
+                    <h2 style="margin:0; font-size:13px; font-weight:600; color:#1a1a18;">Activités en cours</h2>
+                    <a href="#1a" style="font-size:12px; font-weight:500;">Voir tout</a>
+                  </div>
+                  <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-size:13px; color:#3c3a35;"><span>Désherbage bloc A</span><span style="font-variant-numeric:tabular-nums; color:#75726b;">65%</span></div>
+                      <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:65%; height:100%; background:#1f5f43;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-size:13px; color:#3c3a35;"><span>Épandage engrais NPK</span><span style="font-variant-numeric:tabular-nums; color:#75726b;">40%</span></div>
+                      <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:40%; height:100%; background:#1f5f43;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-size:13px; color:#3c3a35;"><span>Récolte arachide</span><span style="font-variant-numeric:tabular-nums; color:#75726b;">0%</span></div>
+                      <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:2%; height:100%; background:#1f5f43;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; overflow:hidden;">
+                <div style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #eeebe5;">
+                  <h2 style="margin:0; font-size:13px; font-weight:600; color:#1a1a18;">Dernières transactions</h2>
+                  <div style="display:flex; gap:6px;">
+                    <button style="border:1px solid #dcd8d0; background:#f7f6f3; color:#3c3a35; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:500; font-family:inherit; cursor:pointer;">Tous</button>
+                    <button style="border:1px solid transparent; background:transparent; color:#75726b; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:500; font-family:inherit; cursor:pointer;">Recettes</button>
+                    <button style="border:1px solid transparent; background:transparent; color:#75726b; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:500; font-family:inherit; cursor:pointer;">Dépenses</button>
+                  </div>
+                </div>
+                <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                  <thead>
+                    <tr style="color:#8b8880; font-size:11px; text-transform:uppercase; letter-spacing:.06em;">
+                      <th style="padding:10px 20px; text-align:left; font-weight:600;">Libellé</th>
+                      <th style="padding:10px 12px; text-align:left; font-weight:600;">Catégorie</th>
+                      <th style="padding:10px 12px; text-align:left; font-weight:600;">Culture</th>
+                      <th style="padding:10px 12px; text-align:right; font-weight:600;">Montant</th>
+                      <th style="padding:10px 20px; text-align:right; font-weight:600;">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-top:1px solid #eeebe5;">
+                      <td style="padding:12px 20px; color:#1a1a18; font-weight:500;">Vente maïs 4 t — marché de Thiès</td>
+                      <td style="padding:12px; color:#75726b;">Vente</td>
+                      <td style="padding:12px; color:#75726b;">Maïs</td>
+                      <td style="padding:12px; text-align:right; font-weight:600; color:#1f5f43; font-variant-numeric:tabular-nums;">+1 800 000</td>
+                      <td style="padding:12px 20px; text-align:right; color:#8b8880; font-variant-numeric:tabular-nums;">02 août</td>
+                    </tr>
+                    <tr style="border-top:1px solid #eeebe5;">
+                      <td style="padding:12px 20px; color:#1a1a18; font-weight:500;">Engrais NPK 400 kg</td>
+                      <td style="padding:12px; color:#75726b;">Intrant</td>
+                      <td style="padding:12px; color:#75726b;">Maïs</td>
+                      <td style="padding:12px; text-align:right; font-weight:600; color:#a4553c; font-variant-numeric:tabular-nums;">−260 000</td>
+                      <td style="padding:12px 20px; text-align:right; color:#8b8880; font-variant-numeric:tabular-nums;">14 juin</td>
+                    </tr>
+                    <tr style="border-top:1px solid #eeebe5;">
+                      <td style="padding:12px 20px; color:#1a1a18; font-weight:500;">Vente arachide 1,5 t</td>
+                      <td style="padding:12px; color:#75726b;">Vente</td>
+                      <td style="padding:12px; color:#75726b;">Arachide</td>
+                      <td style="padding:12px; text-align:right; font-weight:600; color:#1f5f43; font-variant-numeric:tabular-nums;">+1 150 000</td>
+                      <td style="padding:12px 20px; text-align:right; color:#8b8880; font-variant-numeric:tabular-nums;">28 juil.</td>
+                    </tr>
+                    <tr style="border-top:1px solid #eeebe5;">
+                      <td style="padding:12px 20px; color:#1a1a18; font-weight:500;">Location tracteur — labour</td>
+                      <td style="padding:12px; color:#75726b;">Matériel</td>
+                      <td style="padding:12px; color:#75726b;">—</td>
+                      <td style="padding:12px; text-align:right; font-weight:600; color:#a4553c; font-variant-numeric:tabular-nums;">−254 100</td>
+                      <td style="padding:12px 20px; text-align:right; color:#8b8880; font-variant-numeric:tabular-nums;">28 avr.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:18px 20px;">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <h2 style="margin:0; font-size:13px; font-weight:600; color:#1a1a18;">Utilisation du plan PRO</h2>
+                  <span style="font-size:12px; color:#a4553c; font-weight:500;">Transactions bientôt saturées</span>
+                </div>
+                <div style="margin-top:14px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:#75726b;"><span>Cultures</span><span style="font-variant-numeric:tabular-nums;">6/20</span></div>
+                    <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:30%; height:100%; background:#1f5f43;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:#75726b;"><span>Surfaces</span><span style="font-variant-numeric:tabular-nums;">5/10</span></div>
+                    <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:50%; height:100%; background:#1f5f43;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:#75726b;"><span>Transactions</span><span style="font-variant-numeric:tabular-nums;">182/200</span></div>
+                    <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:91%; height:100%; background:#a4553c;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:#75726b;"><span>Utilisateurs</span><span style="font-variant-numeric:tabular-nums;">3/4</span></div>
+                    <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:75%; height:100%; background:#c08b4a;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+
+        <div style="width:390px; height:800px; flex:none; border-radius:26px; border:1px solid #dcd8d0; background:#f7f6f3; overflow:hidden; display:flex; flex-direction:column; font-family:'Instrument Sans',system-ui,sans-serif; box-shadow:0 8px 30px rgba(30,28,24,.10);">
+          <div style="padding:14px 18px 10px; background:#fff; border-bottom:1px solid #e6e3dd;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#a3a09a;">Ferme de Ngoundiane</div>
+                <div style="font-size:18px; font-weight:600; color:#1a1a18; margin-top:2px;">Tableau de bord</div>
+              </div>
+              <div style="width:34px; height:34px; border-radius:9px; background:#e9efeb; color:#1f5f43; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">AD</div>
+            </div>
+          </div>
+          <div style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:16px;">
+              <div style="font-size:12px; color:#75726b;">Solde de campagne</div>
+              <div style="margin-top:4px; font-size:28px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;">1 550 000</div>
+              <div style="font-size:12px; color:#75726b;">FCFA · +18% vs 2025</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:14px;">
+                <div style="font-size:12px; color:#75726b;">Recettes</div>
+                <div style="margin-top:2px; font-size:17px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums;">3 400 000</div>
+              </div>
+              <div style="background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:14px;">
+                <div style="font-size:12px; color:#75726b;">Dépenses</div>
+                <div style="margin-top:2px; font-size:17px; font-weight:600; color:#1a1a18; font-variant-numeric:tabular-nums;">1 850 000</div>
+              </div>
+            </div>
+            <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:16px;">
+              <div style="font-size:13px; font-weight:600; color:#1a1a18;">Activités en cours</div>
+              <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; color:#3c3a35;"><span>Désherbage bloc A</span><span style="color:#75726b; font-variant-numeric:tabular-nums;">65%</span></div>
+                  <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:65%; height:100%; background:#1f5f43;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; color:#3c3a35;"><span>Épandage engrais</span><span style="color:#75726b; font-variant-numeric:tabular-nums;">40%</span></div>
+                  <div style="margin-top:5px; height:5px; border-radius:3px; background:#eeebe5; overflow:hidden;"><div style="width:40%; height:100%; background:#1f5f43;"></div></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex:none; background:#fff; border:1px solid #e6e3dd; border-radius:12px; padding:16px;">
+              <div style="font-size:13px; font-weight:600; color:#1a1a18;">Dernières transactions</div>
+              <div style="margin-top:10px; display:flex; flex-direction:column;">
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #eeebe5;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:500; color:#1a1a18; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Vente maïs 4 t</div>
+                    <div style="font-size:11px; color:#8b8880;">Vente · 02 août</div>
+                  </div>
+                  <div style="font-size:13px; font-weight:600; color:#1f5f43; font-variant-numeric:tabular-nums; white-space:nowrap;">+1 800 000</div>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #eeebe5;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:500; color:#1a1a18; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Engrais NPK 400 kg</div>
+                    <div style="font-size:11px; color:#8b8880;">Intrant · 14 juin</div>
+                  </div>
+                  <div style="font-size:13px; font-weight:600; color:#a4553c; font-variant-numeric:tabular-nums; white-space:nowrap;">−260 000</div>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #eeebe5;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:500; color:#1a1a18; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Vente arachide 1,5 t</div>
+                    <div style="font-size:11px; color:#8b8880;">Vente · 28 juil.</div>
+                  </div>
+                  <div style="font-size:13px; font-weight:600; color:#1f5f43; font-variant-numeric:tabular-nums; white-space:nowrap;">+1 150 000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid #e6e3dd; background:#fff; padding:8px 6px 14px; display:grid; grid-template-columns:repeat(5,1fr);">
+            <a href="#1a" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:600; color:#1f5f43;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+              Accueil
+            </a>
+            <a href="#1a" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:500; color:#8b8880;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              Cultures
+            </a>
+            <a href="#1a" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:500; color:#8b8880;">
+              <span style="width:36px; height:36px; margin-top:-8px; border-radius:12px; background:#1f5f43; color:#fff; display:flex; align-items:center; justify-content:center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+              Ajouter
+            </a>
+            <a href="#1a" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:500; color:#8b8880;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16l-3-3"></path><path d="M20 16H4l3 3"></path></svg>
+              Finances
+            </a>
+            <a href="#1a" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:500; color:#8b8880;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+              Surfaces
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="1b" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:22px; border-radius:5px; background:#14251c; color:#fff; font-size:12px; font-weight:600; font-family:'Public Sans',system-ui,sans-serif;">1b</span>
+        <span style="font-size:14px; font-weight:600; color:#1a1a18;">Rail sombre</span>
+        <span style="font-size:13px; color:#75726b;">navigation contrastée, canvas crème, accent ocre pour les alertes</span>
+      </div>
+
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:1180px; height:800px; overflow:hidden; border-radius:10px; border:1px solid #dcd8d0; background:#f4f2ec; display:flex; font-family:'Public Sans',system-ui,sans-serif; box-shadow:0 8px 30px rgba(30,28,24,.10);">
+
+          <aside style="width:232px; flex:none; box-sizing:border-box; background:#14251c; display:flex; flex-direction:column;">
+            <div style="padding:20px 18px 16px; display:flex; align-items:center; gap:10px;">
+              <span style="width:26px; height:26px; border-radius:7px; background:#2e5c45; display:inline-flex; align-items:center; justify-content:center;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8f0ea" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              </span>
+              <span style="font-size:15px; font-weight:600; color:#f2f4f0;">AgriManager</span>
+            </div>
+
+            <div style="padding:0 18px 12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#1d3327; border:1px solid #2a4234; border-radius:8px; padding:8px 10px;">
+                <div style="min-width:0;">
+                  <div style="font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#7f9689;">Exploitation</div>
+                  <div style="font-size:13px; font-weight:500; color:#e8ede9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ferme de Ngoundiane</div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7f9689" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+              </div>
+            </div>
+
+            <nav style="flex:1; padding:6px 12px; display:flex; flex-direction:column; gap:2px;">
+              <a href="#1b" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:600; background:#2e5c45; color:#ffffff;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                <span>Tableau de bord</span>
+              </a>
+              <a href="#1b" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:400; color:#a9bcaf;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+                <span>Cultures</span>
+              </a>
+              <a href="#1b" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:400; color:#a9bcaf;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11"></path><path d="M9 12h11"></path><path d="M9 18h11"></path><path d="M4 6h1"></path><path d="M4 12h1"></path><path d="M4 18h1"></path></svg>
+                <span>Activités</span>
+              </a>
+              <a href="#1b" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:400; color:#a9bcaf;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v8"></path><path d="M9.5 10.5h5"></path><path d="M9.5 13.5h5"></path></svg>
+                <span>Charges</span>
+              </a>
+              <a href="#1b" style="display:flex; align-items:center; justify-content:space-between; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:400; color:#a9bcaf;">
+                <span style="display:flex; align-items:center; gap:11px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16l-3-3"></path><path d="M20 16H4l3 3"></path></svg>
+                  <span>Transactions</span>
+                </span>
+                <span style="background:#3d2a12; color:#e0a252; border-radius:999px; padding:1px 7px; font-size:11px; font-weight:600;">91%</span>
+              </a>
+              <a href="#1b" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:400; color:#a9bcaf;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+                <span>Surfaces</span>
+              </a>
+              <a href="#1b" style="display:flex; align-items:center; gap:11px; border-radius:8px; padding:9px 10px; font-size:14px; font-weight:400; color:#a9bcaf;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+                <span>Objectifs</span>
+              </a>
+            </nav>
+
+            <div style="border-top:1px solid #23392c; padding:12px; display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; flex:none; border-radius:8px; background:#2e5c45; color:#e8f0ea; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">AD</div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:13px; font-weight:500; color:#e8ede9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Aimé Diallo</div>
+                <div style="font-size:11px; color:#7f9689;">Plan PRO</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7f9689" stroke-width="1.7" stroke-linecap="round"><path d="M15 4h3a1 1 0 011 1v14a1 1 0 01-1 1h-3"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h9"></path></svg>
+            </div>
+          </aside>
+
+          <main style="flex:1; overflow:hidden; display:flex; flex-direction:column;">
+            <header style="padding:20px 28px; background:#fbfaf6; border-bottom:1px solid #e4e0d6; display:flex; align-items:flex-end; justify-content:space-between; gap:20px;">
+              <div>
+                <h1 style="margin:0; font-size:22px; font-weight:700; color:#16150f; letter-spacing:-0.015em;">Tableau de bord</h1>
+                <p style="margin:3px 0 0; font-size:13px; color:#6f6a5c;">Campagne 2026 · Thiès, Sénégal</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button style="border:1px solid #d8d3c5; background:#fff; color:#3a372e; border-radius:8px; padding:8px 12px; font-size:13px; font-weight:500; font-family:inherit; cursor:pointer;">Exporter</button>
+                <button style="border:none; background:#14251c; color:#fff; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; display:flex; align-items:center; gap:7px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                  Nouvelle transaction
+                </button>
+              </div>
+            </header>
+
+            <div style="flex:1; overflow-y:auto; padding:24px 28px 32px; display:flex; flex-direction:column; gap:18px;">
+
+              <div style="flex:none; background:#14251c; border-radius:14px; padding:22px 24px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px; align-items:end;">
+                <div>
+                  <div style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#89a094;">Solde de campagne</div>
+                  <div style="margin-top:8px; font-size:34px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1;">1 550 000</div>
+                  <div style="margin-top:6px; font-size:13px; color:#a9bcaf;">FCFA · +18% vs campagne 2025</div>
+                </div>
+                <div style="border-left:1px solid #26402f; padding-left:20px;">
+                  <div style="font-size:12px; color:#89a094;">Recettes</div>
+                  <div style="margin-top:4px; font-size:20px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">3 400 000</div>
+                </div>
+                <div style="border-left:1px solid #26402f; padding-left:20px;">
+                  <div style="font-size:12px; color:#89a094;">Dépenses</div>
+                  <div style="margin-top:4px; font-size:20px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">1 850 000</div>
+                </div>
+                <div style="border-left:1px solid #26402f; padding-left:20px;">
+                  <div style="font-size:12px; color:#89a094;">Charges</div>
+                  <div style="margin-top:4px; font-size:20px; font-weight:600; color:#eef3ef; font-variant-numeric:tabular-nums;">920 000</div>
+                </div>
+              </div>
+
+              <div style="flex:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+                <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                  <div style="display:flex; align-items:center; gap:9px; color:#6f6a5c;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+                    <span style="font-size:13px; font-weight:500;">Cultures</span>
+                  </div>
+                  <div style="margin-top:10px; display:flex; align-items:baseline; gap:8px;">
+                    <span style="font-size:28px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">6</span>
+                    <span style="font-size:13px; color:#6f6a5c;">3 en cours</span>
+                  </div>
+                </div>
+                <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                  <div style="display:flex; align-items:center; gap:9px; color:#6f6a5c;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+                    <span style="font-size:13px; font-weight:500;">Surfaces</span>
+                  </div>
+                  <div style="margin-top:10px; display:flex; align-items:baseline; gap:8px;">
+                    <span style="font-size:28px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">18,4</span>
+                    <span style="font-size:13px; color:#6f6a5c;">ha · 5 parcelles</span>
+                  </div>
+                </div>
+                <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                  <div style="display:flex; align-items:center; gap:9px; color:#6f6a5c;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+                    <span style="font-size:13px; font-weight:500;">Objectif CA</span>
+                  </div>
+                  <div style="margin-top:10px; display:flex; align-items:baseline; gap:8px;">
+                    <span style="font-size:28px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">7,2 M</span>
+                    <span style="font-size:13px; color:#6f6a5c;">47% atteint</span>
+                  </div>
+                  <div style="margin-top:10px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:47%; height:100%; background:#b5762a;"></div></div>
+                </div>
+              </div>
+
+              <div style="flex:none; display:grid; grid-template-columns:1.5fr 1fr; gap:16px; align-items:start;">
+                <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; overflow:hidden;">
+                  <div style="padding:16px 20px; border-bottom:1px solid #ece8dd; display:flex; align-items:center; justify-content:space-between;">
+                    <h2 style="margin:0; font-size:13px; font-weight:700; color:#16150f;">Dernières transactions</h2>
+                    <a href="#1b" style="font-size:12px; font-weight:600; color:#2f6b4a;">Voir tout</a>
+                  </div>
+                  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                      <tr style="color:#8a857a; font-size:11px; text-transform:uppercase; letter-spacing:.06em;">
+                        <th style="padding:10px 20px; text-align:left; font-weight:600;">Libellé</th>
+                        <th style="padding:10px 12px; text-align:left; font-weight:600;">Catégorie</th>
+                        <th style="padding:10px 12px; text-align:right; font-weight:600;">Montant</th>
+                        <th style="padding:10px 20px; text-align:right; font-weight:600;">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-top:1px solid #ece8dd;">
+                        <td style="padding:12px 20px; color:#16150f; font-weight:500;">Vente maïs 4 t</td>
+                        <td style="padding:12px; color:#6f6a5c;">Vente</td>
+                        <td style="padding:12px; text-align:right; font-weight:700; color:#2f6b4a; font-variant-numeric:tabular-nums;">+1 800 000</td>
+                        <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">02 août</td>
+                      </tr>
+                      <tr style="border-top:1px solid #ece8dd;">
+                        <td style="padding:12px 20px; color:#16150f; font-weight:500;">Engrais NPK 400 kg</td>
+                        <td style="padding:12px; color:#6f6a5c;">Intrant</td>
+                        <td style="padding:12px; text-align:right; font-weight:700; color:#a4553c; font-variant-numeric:tabular-nums;">−260 000</td>
+                        <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">14 juin</td>
+                      </tr>
+                      <tr style="border-top:1px solid #ece8dd;">
+                        <td style="padding:12px 20px; color:#16150f; font-weight:500;">Vente arachide 1,5 t</td>
+                        <td style="padding:12px; color:#6f6a5c;">Vente</td>
+                        <td style="padding:12px; text-align:right; font-weight:700; color:#2f6b4a; font-variant-numeric:tabular-nums;">+1 150 000</td>
+                        <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">28 juil.</td>
+                      </tr>
+                      <tr style="border-top:1px solid #ece8dd;">
+                        <td style="padding:12px 20px; color:#16150f; font-weight:500;">Location tracteur</td>
+                        <td style="padding:12px; color:#6f6a5c;">Matériel</td>
+                        <td style="padding:12px; text-align:right; font-weight:700; color:#a4553c; font-variant-numeric:tabular-nums;">−254 100</td>
+                        <td style="padding:12px 20px; text-align:right; color:#8a857a; font-variant-numeric:tabular-nums;">28 avr.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                  <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:18px 20px;">
+                    <h2 style="margin:0; font-size:13px; font-weight:700; color:#16150f;">Activités en cours</h2>
+                    <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+                      <div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; color:#3a372e;"><span>Désherbage bloc A</span><span style="color:#6f6a5c; font-variant-numeric:tabular-nums;">65%</span></div>
+                        <div style="margin-top:5px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:65%; height:100%; background:#2f6b4a;"></div></div>
+                      </div>
+                      <div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; color:#3a372e;"><span>Épandage engrais</span><span style="color:#6f6a5c; font-variant-numeric:tabular-nums;">40%</span></div>
+                        <div style="margin-top:5px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:40%; height:100%; background:#2f6b4a;"></div></div>
+                      </div>
+                      <div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; color:#3a372e;"><span>Récolte arachide</span><span style="color:#6f6a5c; font-variant-numeric:tabular-nums;">0%</span></div>
+                        <div style="margin-top:5px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:2%; height:100%; background:#2f6b4a;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="background:#fdf6ea; border:1px solid #ead9bd; border-radius:12px; padding:16px 18px;">
+                    <div style="display:flex; align-items:center; gap:9px; color:#8a5a17;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg>
+                      <span style="font-size:13px; font-weight:700;">Plan PRO bientôt saturé</span>
+                    </div>
+                    <p style="margin:8px 0 0; font-size:13px; color:#6f6a5c; line-height:1.5;">182 transactions sur 200. Passez au plan supérieur pour continuer à enregistrer la campagne.</p>
+                    <div style="margin-top:10px; height:5px; border-radius:3px; background:#f0e2c8; overflow:hidden;"><div style="width:91%; height:100%; background:#b5762a;"></div></div>
+                    <button style="margin-top:12px; border:none; background:#b5762a; color:#fff; border-radius:8px; padding:8px 12px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer;">Voir les plans</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+
+        <div style="width:390px; height:800px; flex:none; border-radius:26px; border:1px solid #dcd8d0; background:#f4f2ec; overflow:hidden; display:flex; flex-direction:column; font-family:'Public Sans',system-ui,sans-serif; box-shadow:0 8px 30px rgba(30,28,24,.10);">
+          <div style="background:#14251c; padding:16px 18px 18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#89a094;">Ferme de Ngoundiane</div>
+                <div style="font-size:17px; font-weight:700; color:#fff; margin-top:2px;">Campagne 2026</div>
+              </div>
+              <div style="width:34px; height:34px; border-radius:9px; background:#2e5c45; color:#e8f0ea; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">AD</div>
+            </div>
+            <div style="margin-top:16px;">
+              <div style="font-size:12px; color:#89a094;">Solde</div>
+              <div style="font-size:30px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;">1 550 000</div>
+              <div style="font-size:12px; color:#a9bcaf;">FCFA · +18% vs 2025</div>
+            </div>
+          </div>
+          <div style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:14px;">
+                <div style="font-size:12px; color:#6f6a5c;">Recettes</div>
+                <div style="margin-top:2px; font-size:17px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">3 400 000</div>
+              </div>
+              <div style="background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:14px;">
+                <div style="font-size:12px; color:#6f6a5c;">Dépenses</div>
+                <div style="margin-top:2px; font-size:17px; font-weight:700; color:#16150f; font-variant-numeric:tabular-nums;">1 850 000</div>
+              </div>
+            </div>
+            <div style="flex:none; background:#fdf6ea; border:1px solid #ead9bd; border-radius:12px; padding:14px 16px;">
+              <div style="font-size:13px; font-weight:700; color:#8a5a17;">Plan PRO bientôt saturé</div>
+              <p style="margin:6px 0 0; font-size:12px; color:#6f6a5c; line-height:1.5;">182 / 200 transactions utilisées.</p>
+              <div style="margin-top:8px; height:5px; border-radius:3px; background:#f0e2c8; overflow:hidden;"><div style="width:91%; height:100%; background:#b5762a;"></div></div>
+            </div>
+            <div style="flex:none; background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px;">
+              <div style="font-size:13px; font-weight:700; color:#16150f;">Activités en cours</div>
+              <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; color:#3a372e;"><span>Désherbage bloc A</span><span style="color:#6f6a5c; font-variant-numeric:tabular-nums;">65%</span></div>
+                  <div style="margin-top:5px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:65%; height:100%; background:#2f6b4a;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; color:#3a372e;"><span>Épandage engrais</span><span style="color:#6f6a5c; font-variant-numeric:tabular-nums;">40%</span></div>
+                  <div style="margin-top:5px; height:5px; border-radius:3px; background:#ece8dd; overflow:hidden;"><div style="width:40%; height:100%; background:#2f6b4a;"></div></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex:none; background:#fff; border:1px solid #e4e0d6; border-radius:12px; padding:16px;">
+              <div style="font-size:13px; font-weight:700; color:#16150f;">Dernières transactions</div>
+              <div style="margin-top:8px; display:flex; flex-direction:column;">
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #ece8dd;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:500; color:#16150f; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Vente maïs 4 t</div>
+                    <div style="font-size:11px; color:#8a857a;">Vente · 02 août</div>
+                  </div>
+                  <div style="font-size:13px; font-weight:700; color:#2f6b4a; font-variant-numeric:tabular-nums; white-space:nowrap;">+1 800 000</div>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #ece8dd;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:500; color:#16150f; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Engrais NPK 400 kg</div>
+                    <div style="font-size:11px; color:#8a857a;">Intrant · 14 juin</div>
+                  </div>
+                  <div style="font-size:13px; font-weight:700; color:#a4553c; font-variant-numeric:tabular-nums; white-space:nowrap;">−260 000</div>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #ece8dd;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:500; color:#16150f; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Vente arachide 1,5 t</div>
+                    <div style="font-size:11px; color:#8a857a;">Vente · 28 juil.</div>
+                  </div>
+                  <div style="font-size:13px; font-weight:700; color:#2f6b4a; font-variant-numeric:tabular-nums; white-space:nowrap;">+1 150 000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid #e4e0d6; background:#fbfaf6; padding:8px 6px 14px; display:grid; grid-template-columns:repeat(5,1fr);">
+            <a href="#1b" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:700; color:#14251c;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+              Accueil
+            </a>
+            <a href="#1b" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:400; color:#8a857a;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10"></path><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"></path></svg>
+              Cultures
+            </a>
+            <a href="#1b" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:400; color:#8a857a;">
+              <span style="width:36px; height:36px; margin-top:-8px; border-radius:12px; background:#b5762a; color:#fff; display:flex; align-items:center; justify-content:center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+              Ajouter
+            </a>
+            <a href="#1b" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:400; color:#8a857a;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16l-3-3"></path><path d="M20 16H4l3 3"></path></svg>
+              Finances
+            </a>
+            <a href="#1b" style="display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; font-size:10px; font-weight:400; color:#8a857a;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 12h18"></path><path d="M11 4v16"></path></svg>
+              Surfaces
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</x-dc>
+</body>
+</html>
